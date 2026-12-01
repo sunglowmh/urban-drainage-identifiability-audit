@@ -241,3 +241,10 @@
 - **补充**：全文一致性复查发现 Note S1 引用 8 篇未出现在主稿参考文献列表的文献（Beven 2006；Beven and Binley 1992；Bonanno et al. 2022；Guilpart et al. 2021；Hassan et al. 2026；Huang and Zhao 2022；Wu et al. 2025；Zhong et al. 2023）——均为此前 doi.org CSL-JSON 核验过的真实文献（见 00_references_ems.md），因主稿文献列表精简而缺失。按 Springer 惯例在 SI 末尾新增 "Supplementary references" 节列出 8 条（格式与主稿一致，题名保持出版物原样）。
 - **不变性**：除编号更正与新增参考列表外，正文、SI 正文、任何数字与结论均无改动。
 - **影响范围**：supplementary_notes.md；本存档重打包为 v1.7.1。
+
+## I30 SI 参考列表合并去重与 Tanim 条目恢复（2026-12-01，转投 Hydrological Processes 准备）
+- **发现**：v1.7.1 的 supplementary_notes.md 中存在两个参考列表：旧版 SI 内嵌列表（9 条，含 Tanim et al. 2024、Beven 2006 等，EMS 时代遗留，在 S10/S11 节之间）与后加的 Supplementary references 节（8 条）重复 8 条。主稿正文与 SI 引用的 Tanim et al. 2024 在主稿 References 中无条目（11-19 冗余清理时删除）。
+- **修复**：删除旧内嵌列表；统一 Supplementary references 节置于 SI 末尾，按字母序补入 Tanim 条目（9 条：Beven 2006、Beven and Binley 1992、Bonanno et al. 2022、Guilpart et al. 2021、Hassan et al. 2026、Huang and Zhao 2022、Tanim et al. 2024、Wu et al. 2025、Zhong et al. 2023）。
+- **配套主稿改动（仓库外）**：SERRA 定制引用（Eskandaripour and Soltaninia 2026、Nguyen et al. 2025）删除，正文换为 (Crowley and Harrington 2026; Tanim et al. 2024)，SI S1 中 Nguyen 句同步改写；Crowley and Harrington 2026（Hydrol Process 40:e70509，doi.org/OpenAlex 核验）加入主稿 References。关键词 6 改 8（HP 要求）。
+- **不变性**：全部书目数据来自此前 doi.org CSL-JSON 核验记录（00_references_ems.md），无编造；除引用与列表调整外正文数字与结论无改动。
+- **影响范围**：supplementary_notes.md；本存档重打包为 v1.7.2。
