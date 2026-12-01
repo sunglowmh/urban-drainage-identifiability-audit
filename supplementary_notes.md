@@ -374,10 +374,11 @@ reachable in general).
 
 ## Supplementary Note S10 — Inference-layer robustness arms and secondary verification metrics (companion to §4)
 
-This note documents five post hoc, pre-submission robustness arms (all inference-layer
-recomputations on frozen archives; no new hydraulic simulations) and the secondary
-verification metrics requested for complete reporting. All scripts and outputs are in
-the archived repository (`p5_pc1`–`p5_pc7`; `output/p2/gate10/`).
+This note documents post hoc, pre-submission robustness arms and the secondary
+verification metrics requested for complete reporting. S10.1–S10.6 are inference-layer
+recomputations on frozen archives (no new hydraulic simulations); S10.7 is a twin
+replication with a new simulation batch (half the anchor forcing). All scripts and
+outputs are in the archived repository (`p5_pc1`–`p5_pc7`; `output/p2/gate10/`).
 
 ### S10.1 Positive control for the RQ2 detection pipeline
 
@@ -509,6 +510,67 @@ coverage 90% 0.858/0.836/0.876; width 90% 0.382/0.326/0.431 m; Brier
 0.1835/0.1844/0.1845 (E0/E1/E2).
 
 ---
+
+### S10.7 Low-excitation twin replication (AMP = 0.5)
+
+**Design.** This arm mirrors Note S6 with the anchor rainfall multiplied by 0.5 instead
+of 2.5 (peak 15-min intensity 1.43 mm, event total 19.3 mm; simulation window unchanged).
+All other design elements are held fixed: the same 90-point Latin-hypercube emulator
+design (27 parameters), the same 24-point validation set and W-map construction
+(validation RMSE 0.0002–0.0029 m), noise injection with per-station σᵢ computed from
+anchor residuals against this arm's own ensemble mean (median σᵢ = 0.0383 m), shared
+innovation fields across the registered, 2.5×, and 0.5× arms (matched seeds), φ_gen =
+0.69, τ_b = 0.10, the same five truths t₁–t₅ and two mismatch scenarios m1/m2
+(E2-generated), two seeds {0, 1}, and the frozen A25 grading thresholds (Rⱼ ≥ 0.5 and
+info ≥ 0.1). Total 121 SWMM runs (90 LHS + 7 truth/mismatch + 24 validation); all
+completed without failure. The arm is post hoc: it was motivated by the observation,
+raised in peer review of a draft of this manuscript, that the grading thresholds were
+calibrated at the anchor excitation (event information index J_e = 10.66) but applied to
+real events carrying 3–30× less information, so their operating characteristics in the
+low-information regime were unverified. Half forcing is a coarse proxy for that regime:
+parameter information scales superlinearly with excitation, so 0.5× forcing probes
+information levels at or below those of the real low-information events.
+
+**Results** (34 cases × 3 inversion structures = 102 case-by-parameter cells; the 90
+cells from the five registered truth triplets are quoted unless stated):
+
+- Diagonal identification rate (generation model = inversion model, A25 flags):
+  E0 1.00/1.00/1.00 (n₁/n₂/n₃ — unchanged from 2.5×); E1 0.60/0.90/0.90;
+  E2 0.20/0.00/0.20. Diagonal Rⱼ ranges: E0 0.515–0.970; E1 0.189–0.948;
+  E2 −0.107 to 0.812.
+- Cross-structure grading flips (a parameter's A25 flag differing across E0/E1/E2
+  inversions of the same synthetic data): **46 of 90 truth-case cells** (t₁–t₄: 37/72;
+  prior-center t₅: 9/18), and 53 of 102 cells including the two mismatch scenarios
+  (7/12). For comparison: 0 of 102 at 2.5× forcing (Note S6) and 6 of 33 on the real
+  events (§4.2 of the manuscript).
+- Flip direction is one-sided: E2 is never the sole passing structure, and every flip
+  pairs an E0 pass (27 cells with E1 also passing; 19 with E0 alone) against
+  flexible-structure failure. On data generated under E2, the correctly specified E2
+  inversion fails its own grading in 26 of 30 cells — with the misspecified E0
+  inversion passing in all 26.
+- Structural mismatch (m1/m2 at t₅): E2-inversion Rⱼ 0.44–0.95 with flips 7/12; the
+  mismatch signature, masked at 2.5× (Note S6), re-emerges at low excitation.
+
+**Interpretation.** The frozen, anchor-calibrated thresholds are excitation-transportable
+for the independent structure but not for the flexible ones: at half the anchor forcing,
+E1 and E2 fail the grading rule on data generated under their own structure, because
+variance allocated to nuisance terms (AR innovation, station offset) lowers Rⱼ below the
+frozen cut, while E0 — which spends no variance on nuisance terms — retains anchor-like
+contraction. Cross-structure grading disagreement is therefore abundant in the
+low-information regime even under known truth. Two consequences follow for the
+manuscript's reading. First, the six registered real-data flips, which occur in exactly
+this low-information regime, cannot be read as pure error-structure signals: the grading
+instrument contributes a structure-asymmetric, excitation-dependent component of its
+own, so a grading flip at low information reflects the joint effect of error-structure
+sensitivity and threshold-regime mismatch. Second, the threshold-free evidence is
+unaffected: posterior-mean displacement (68.3% of the prior width, §4.2) and the pooled
+holdout degradation (§4.4) do not depend on any threshold. The practical reading feeds
+Box 1: a grading statement should report the excitation regime under which its
+thresholds were calibrated, alongside the labels themselves. The arm scripts and
+result summaries are in the archived repository (`p4_c2b_stage1_runs_low.py`,
+`p4_c2b_stage2_grade_low.py`; `output/p2/gate10/c2b_low_stage2_grading.csv`,
+`c2b_low_stage2_summary.json`); the 121 raw SWMM series are retained in the
+project output tree (`output/p2/twin_low/`) under the frozen seeds.
 
 
 ## Supplementary Note S11 — Control-arm tail percentiles and construction-sensitivity checks (companion to §4.3)

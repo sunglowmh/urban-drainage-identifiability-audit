@@ -271,3 +271,18 @@
 - **修复**：删除相邻重复条目，恢复 9 条唯一条目（Beven 2006、Beven & Binley 1992、Bonanno 2022、Guilpart 2021、Hassan 2026、Huang & Zhao 2022、Tanim 2024、Wu 2025、Zhong 2023），重建 Supporting_Information_HP.docx（9 段独立条目验证）。
 - **v1.7.4**：zip 内 supplementary_notes.md 与 integrity_log 更新；zenodo DOI 待发布后回填。
 - **不变性**：主稿无改动；其余 528 个条目与 v1.7.3 一致。
+
+## I34 A1–A5 修订轮 + 低激励 twin 臂（2026-12-01 19:05，HP 投稿前修改；模拟评审路线图执行）
+- **背景**：五席模拟评审（档案 submission_package/00_HP_simulated_review_2026-12-01.md）判定 Major Revision；用户指示按 A1–A5 执行。
+- **A1 阈值可达性前置**：§4.4 首段补设计功效句（正控制 5/30、中位 3.1%；per-task 设计功效≈0，论证重心移向 pooled CI）；§5.2 第四解释显式承认 5% 判据对该事件集设计功效≈0。
+- **A2 低激励 twin 臂（真实新实验，非文本假设）**：复用 p4_c2b_stage1_runs.py 管线建 p4_c2b_stage1_runs_low.py（AMP=0.5，锚点雨量减半：峰值 1.43 mm/15min、总量 19.3 mm；121 SWMM 运行 90 LHS+7 truth+24 val，全部成功，~88 min CPU，与 GPU 训练零冲突）；p4_c2b_stage2_grade_low.py 完成反演判级（种子/注入/设计/冻结 A25 阈值与注册 twin 严格一致，匹配种子）。
+  - **结果**：对角判级率（纯真值口径）E0 1.00/1.00/1.00；E1 0.60/0.90/0.90；E2 0.20/0.00/0.20；跨结构翻转 46/90 真值单元（t1–t4 37/72、t5 9/18），含失配 53/102——对照 2.5× 臂 0/102、真实事件 6/33。翻转方向单侧：E2 从非唯一通过者；E2 生成的数据下正确结构自身判级失败 26/30 而错误指定的 E0 全部通过。
+  - **结论**：冻结阈值对 E0 激励可迁移、对柔性结构不可迁移（低激励下 R_j 低于冻结切点）；6 次真实翻转=误差结构敏感性 × 阈值 regime 错配的联合产物（DA-C2 定量证实其担忧，同时强化"判级证据脆弱"主线）；阈值无关证据（68.3% 位移、pooled 劣化 CI）不受影响。
+  - **SI 新增 S10.7**（S10 头部描述同步更新：S10.1–S10.6 无新模拟、S10.7 为新模拟批）；主文 §4.2 第五检验、§5.2 第二解释挂接、§5.4 阈值局限扩展、§6 结论 1 补"双侧 twin 界定"句并把 "links all six flips" 降为 "is consistent with all six flips arising from"。
+  - **汇总 JSON 口径修正**：c2b_low_stage2_summary.json 的 ident_rate_diag_low 原含 m1/m2 失配行（E2 被稀释为 0.36/0.14/0.21），补 ident_rate_diag_low_truth_only=0.20/0.00/0.20 并注明；SI 引用纯真值口径。
+- **A3 摘要**：加正面锚 "Calibration remains the basis for usable posterior prediction; what these results delimit is the marginal, detectable benefit…"；"pair any identifiability claim" 降为 "where grading-style identifiability evidence informs management or regulatory decisions…pairing it with…"；摘要 261 词（≤300）。
+- **A4 Novelty Statement**："redefines" 降为 "delimits…rather than redefining"；0/33 加低信息集限定；International appeal 改为协议/Box 1 可迁移口径（"What transfers to other settings is the audit protocol itself, not our monitoring density"）。
+- **A5 动机-实现错配**：§1 改为 "structured observation errors — serial persistence…station-specific datum offsets, and, potentially, cross-station spatial correlation"，并显式声明受试臂只含站内时间相关+站偏置；§5.4 补空间相关未建模局限 + 水位 vs 流量目标可识别性差异段（DWF 未建模→低流段信息量低；结论 target-specific）。
+- **不变性**：摘要 261 词、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、脚注 0、Running title 35 字符、SI 参考 9 条、S1–S11 主文引用全对齐（S10.7 为 S10 子注）；回归探针 26/26 实质 PASS（1 条 FAIL 为探针自身匹配 S4 头部的误报，已人工核验）。
+- **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md、novelty_statement_HP.md/.docx、manuscript_HP.docx、Supporting_Information_HP.docx、p4_c2b_stage1_runs_low.py、p4_c2b_stage2_grade_low.py（新）、output/p2/twin_low/（121 运行）、output/p2/gate10/c2b_low_stage2_*（归档副本）。备份：*.bak_a15 / *.bak_a4 / *.bak_a2。
+- **发布**：GitHub 同步 + Zenodo v1.7.5（zip 文件集 +2：c2b_low_stage2_grading.csv/summary.json）。
