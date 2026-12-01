@@ -264,3 +264,10 @@
 - **v1.7.2 内容错位披露**：ems_archive_v1.7.2.zip 构建于 12:00（P0 修复 15:14 之前），故已发布的 v1.7.2 内 supplementary_notes.md 仍为参考文献挤单段的旧版、integrity_log 无 I31。**以 v1.7.3 纠正**：zip 内更新 supplementary_notes.md（SI 参考文献逐条分段，书目零改动）、figures/figure2_twin_acceptance.png/.pdf（本条修复）、preregistration/integrity_log.md（I31+I32）；其余 526 个条目与 v1.7.2 逐字节一致。
 - **不变性**：主稿摘要 227 词、关键词 8、图 4 表 5、公式 (1)(2)(3)、S1–S11 交叉引用对齐全部复验通过；Figure 2 嵌入主稿的媒体 MD5（be618217）与重生成文件一致。
 - **影响范围**：figures/fig2_twin_acceptance.py、figure2_twin_acceptance.png/.pdf、graphicalabstract_HP.docx、supplementary_notes.md、本日志；GitHub 同步 figure2 与日志；Zenodo v1.7.3 发布。
+
+## I33 SI 参考列表重复条目修复（2026-12-01 16:50，v1.7.4 纠错发布）
+- **缺陷**：I31 P0-3 修复中插空行脚本的切片逻辑（前缀已含首条、循环重复追加）使 Beven (2006) 条目出现两次（相邻重复，共 10 条）；该缺陷随 commit ac8cc11 与 Zenodo v1.7.3（10.5281/zenodo.24710990）传播。
+- **发现**：模拟同行评审（academic-paper-reviewer，Journal-Fit 与 Perspective 席位独立报告交叉指认）。
+- **修复**：删除相邻重复条目，恢复 9 条唯一条目（Beven 2006、Beven & Binley 1992、Bonanno 2022、Guilpart 2021、Hassan 2026、Huang & Zhao 2022、Tanim 2024、Wu 2025、Zhong 2023），重建 Supporting_Information_HP.docx（9 段独立条目验证）。
+- **v1.7.4**：zip 内 supplementary_notes.md 与 integrity_log 更新；zenodo DOI 待发布后回填。
+- **不变性**：主稿无改动；其余 528 个条目与 v1.7.3 一致。
