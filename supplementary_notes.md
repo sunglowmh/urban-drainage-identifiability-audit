@@ -41,8 +41,8 @@ likelihoods (Herrera et al. 2022), GLUE-type behavioral reasoning (Beven and Bin
 remains the default transfer test (Guilpart et al. 2021; Hassan et al. 2026), with
 probabilistic verification metrics such as the CRPS (Gneiting and Raftery 2007;
 Huang and Zhao 2022) as its tooling. Surrogate-accelerated calibration (Tanim et al.
-2024) and scalable variational inference coupled to differentiable hydrology
-(Nguyen et al. 2025) inherit the same premise: gains are claimed at calibration
+2024) and stochastic-calibration uncertainty frameworks (Crowley and Harrington
+2026) inherit the same premise: gains are claimed at calibration
 time under an assumed error model, and their transfer to unseen events is rarely
 audited. Pool et al. (2026) show that additional calibration constraints can even
 degrade predictive uncertainty; those tests, however, were run at catchment scale,
@@ -510,25 +510,7 @@ coverage 90% 0.858/0.836/0.876; width 90% 0.382/0.326/0.431 m; Brier
 
 ---
 
-## Supplementary references
 
-Beven KJ (2006) A manifesto for the equifinality thesis. J Hydrol 320:18-36. https://doi.org/10.1016/j.jhydrol.2005.07.007
-
-Beven KJ, Binley A (1992) The future of distributed models: Model calibration and uncertainty prediction. Hydrol Process 6:279-298. https://doi.org/10.1002/hyp.3360060305
-
-Bonanno E, Blöschl G, Klaus J (2022) Exploring tracer information in a small stream to improve parameter identifiability and enhance the process interpretation in transient storage models. Hydrol Earth Syst Sci 26:6003-6028. https://doi.org/10.5194/hess-26-6003-2022
-
-Guilpart E, Espanmanesh V, Tilmant A, Anctil F (2021) Combining split-sample testing and hidden Markov modelling to assess the robustness of hydrological models. Hydrol Earth Syst Sci 25:4611-4629. https://doi.org/10.5194/hess-25-4611-2021
-
-Hassan ZU, Su J, Wang D, Tang L, Hou Y, Huang W, Zhang J, Zhu Z (2026) Comparative evaluation of parallel optimization algorithms for urban drainage modeling using OSTRICH-SWMM. Front Water 8:1786203. https://doi.org/10.3389/frwa.2026.1786203
-
-Huang Z, Zhao T (2022) Predictive performance of ensemble hydroclimatic forecasts: verification metrics, diagnostic plots and forecast attributes. WIREs Water 9:e1580. https://doi.org/10.1002/wat2.1580
-
-Tanim AH, Smith-Lewis C, Downey AR, Imran J, Goharian E (2024) Bayes_Opt-SWMM: A Gaussian process-based Bayesian optimization tool for real-time flood modeling with SWMM. Environ Model Softw 179:106122. https://doi.org/10.1016/j.envsoft.2024.106122
-
-Wu S, Tetzlaff D, Beven K, Soulsby C (2025) DREAM(LoAX): simultaneous calibration and diagnosis for tracer-aided ecohydrological models under the equifinality thesis. Water Resour Res 61:e2024WR038779. https://doi.org/10.1029/2024WR038779
-
-Zhong B, Wang Z, Yang H, Xu H, Gao M, Liang Q (2023) Parameter optimization of SWMM model using integrated Morris and GLUE methods. Water 15:149. https://doi.org/10.3390/w15010149
 ## Supplementary Note S11 — Control-arm tail percentiles and construction-sensitivity checks (companion to §4.3)
 
 Corrected forcing arm (63 cells): median 0.88%, 90th percentile 9.3%, maximum 26.0%
@@ -558,5 +540,6 @@ Bonanno E, Blöschl G, Klaus J (2022) Exploring tracer information in a small st
 Guilpart E, Espanmanesh V, Tilmant A, Anctil F (2021) Combining split-sample testing and hidden Markov modelling to assess the robustness of hydrological models. Hydrol Earth Syst Sci 25:4611-4629. https://doi.org/10.5194/hess-25-4611-2021
 Hassan ZU, Su J, Wang D, Tang L, Hou Y, Huang W, Zhang J, Zhu Z (2026) Comparative evaluation of parallel optimization algorithms for urban drainage modeling using OSTRICH-SWMM. Front Water 8:1786203. https://doi.org/10.3389/frwa.2026.1786203
 Huang Z, Zhao T (2022) Predictive performance of ensemble hydroclimatic forecasts: verification metrics, diagnostic plots and forecast attributes. WIREs Water 9:e1580. https://doi.org/10.1002/wat2.1580
+Tanim AH, Smith-Lewis C, Downey AR, Imran J, Goharian E (2024) Bayes_Opt-SWMM: A Gaussian process-based Bayesian optimization tool for real-time flood modeling with SWMM. Environ Model Softw 179:106122. https://doi.org/10.1016/j.envsoft.2024.106122
 Wu S, Tetzlaff D, Beven K, Soulsby C (2025) DREAM(LoAX): simultaneous calibration and diagnosis for tracer-aided ecohydrological models under the equifinality thesis. Water Resour Res 61:e2024WR038779. https://doi.org/10.1029/2024WR038779
 Zhong B, Wang Z, Yang H, Xu H, Gao M, Liang Q (2023) Parameter optimization of SWMM model using integrated Morris and GLUE methods. Water 15:149. https://doi.org/10.3390/w15010149
