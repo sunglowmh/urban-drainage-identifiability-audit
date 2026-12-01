@@ -256,4 +256,4 @@
 - **P0-3 SI 参考文献分段**：supplementary_notes.md 末尾 Supplementary references 的 9 条条目间补空行（pandoc 将连续行折叠为单段导致 9 条挤入 1 段）；书目数据零改动。
 - **P0-4 Running title**：标题页补 "Running title: Error structure and identifiability"（35 字符，HP 要求 <40）。
 - **不变性**：摘要 227 词、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、正文引用 S1–S11 与 SI 编号对齐、28 条主文献全部被引——全部探针 15/15 PASS。
-- **影响范围**：99_full_draft_serra.md、supplementary_notes.md、manuscript_HP.docx、Supporting_Information_HP.docx、novelty_statement_HP.docx（新建）。GitHub 仓库同步 supplementary_notes.md 与本日志；Zenodo v1.7.2 因 token 失效仍待发布（与 I30 同一阻塞）。
+- **影响范围**：99_full_draft_serra.md、supplementary_notes.md、manuscript_HP.docx、Supporting_Information_HP.docx、novelty_statement_HP.docx（新建）。GitHub 仓库同步 supplementary_notes.md 与本日志；**Zenodo v1.7.2 已发布（2026-12-01）**：DOI 10.5281/zenodo.24710327（concept 10.5281/zenodo.24162001），文件 ems_archive_v1.7.2.zip（16,186,401 B，MD5 3185b9bd878390cc0684e9203110903c 与本地一致），元数据 version=1.7.2、publication_date=2026-12-01、changelog 追加至描述头部。
