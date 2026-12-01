@@ -248,3 +248,12 @@
 - **配套主稿改动（仓库外）**：SERRA 定制引用（Eskandaripour and Soltaninia 2026、Nguyen et al. 2025）删除，正文换为 (Crowley and Harrington 2026; Tanim et al. 2024)，SI S1 中 Nguyen 句同步改写；Crowley and Harrington 2026（Hydrol Process 40:e70509，doi.org/OpenAlex 核验）加入主稿 References。关键词 6 改 8（HP 要求）。
 - **不变性**：全部书目数据来自此前 doi.org CSL-JSON 核验记录（00_references_ems.md），无编造；除引用与列表调整外正文数字与结论无改动。
 - **影响范围**：supplementary_notes.md；本存档重打包为 v1.7.2。
+
+## I31 HP 适配性审计 P0 修复（2026-12-01，转投 Hydrological Processes 准备）
+- **审计依据**：HP Author Guidelines（onlinelibrary.wiley.com/page/journal/10991085/homepage/forauthors.html）逐项核查；审计报告落盘 submission_package/00_HP_guidelines_audit_2026-12-01.md。
+- **P0-1 新增文件**：novelty_statement_HP.md/.docx（HP 强制要求所有文章附 Novelty and International Appeal Statement 且单独上传；内容：首个针对真实雨水网络、把误差结构本身作为研究对象的事前注册审计 + 负结果的阳性对照设计 + C1–C4 可复用分类规则；国际意义：SWMM 型模型校准实践的普适性与协议可迁移性）。
+- **P0-2 脚注转正文（HP 禁止正文脚注）**：99_full_draft_serra.md §3.1 中辅助判据句（I_j ≥ 0.1 nats 及其与 R_j ≥ 0.5 的单调等价关系 I_j = −½ ln(1 − R_j)，对应 0.347 nats）由脚注 [^ijnote] 移入正文括号表达；§3.7 交叉引用 "(with its registered auxiliary transform: footnote 1)" 改为 "(with its registered auxiliary transform, I_j = −½ ln(1 − R_j))"。**文字内容逐字保留，仅位置迁移，登记忠实性陈述不变**；rebuild 后 footnoteReference = 0。
+- **P0-3 SI 参考文献分段**：supplementary_notes.md 末尾 Supplementary references 的 9 条条目间补空行（pandoc 将连续行折叠为单段导致 9 条挤入 1 段）；书目数据零改动。
+- **P0-4 Running title**：标题页补 "Running title: Error structure and identifiability"（35 字符，HP 要求 <40）。
+- **不变性**：摘要 227 词、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、正文引用 S1–S11 与 SI 编号对齐、28 条主文献全部被引——全部探针 15/15 PASS。
+- **影响范围**：99_full_draft_serra.md、supplementary_notes.md、manuscript_HP.docx、Supporting_Information_HP.docx、novelty_statement_HP.docx（新建）。GitHub 仓库同步 supplementary_notes.md 与本日志；Zenodo v1.7.2 因 token 失效仍待发布（与 I30 同一阻塞）。
