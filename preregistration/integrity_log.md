@@ -285,4 +285,4 @@
 - **A5 动机-实现错配**：§1 改为 "structured observation errors — serial persistence…station-specific datum offsets, and, potentially, cross-station spatial correlation"，并显式声明受试臂只含站内时间相关+站偏置；§5.4 补空间相关未建模局限 + 水位 vs 流量目标可识别性差异段（DWF 未建模→低流段信息量低；结论 target-specific）。
 - **不变性**：摘要 261 词、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、脚注 0、Running title 35 字符、SI 参考 9 条、S1–S11 主文引用全对齐（S10.7 为 S10 子注）；回归探针 26/26 实质 PASS（1 条 FAIL 为探针自身匹配 S4 头部的误报，已人工核验）。
 - **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md、novelty_statement_HP.md/.docx、manuscript_HP.docx、Supporting_Information_HP.docx、p4_c2b_stage1_runs_low.py、p4_c2b_stage2_grade_low.py（新）、output/p2/twin_low/（121 运行）、output/p2/gate10/c2b_low_stage2_*（归档副本）。备份：*.bak_a15 / *.bak_a4 / *.bak_a2。
-- **发布**：GitHub 同步 + Zenodo v1.7.5（zip 文件集 +2：c2b_low_stage2_grading.csv/summary.json）。
+- **发布**：GitHub 同步（Contents API commit 3ad6253；git push 持续 502）+ Zenodo v1.7.5 DOI 10.5281/zenodo.24714868（533 条目 = v1.7.4 的 529 + 2 脚本 + 2 结果文件；MD5 39c426e8195ed3cd…）。
