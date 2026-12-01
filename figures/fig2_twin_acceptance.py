@@ -19,7 +19,7 @@ cells = [
     ("E2", 2, 48, 50, 0.960, 0.865, 0.989, "PASS"),
 ]
 
-fig, ax = plt.subplots(figsize=(7.2, 3.0))
+fig, ax = plt.subplots(figsize=(7.2, 3.3))
 
 ypos, ylabels, ycolors = [], [], []
 y = 0
@@ -38,17 +38,22 @@ for m in ("E0", "E1", "E2"):
         ypos.append(y); ylabels.append(PARAM_LABEL[j]); ycolors.append(col)
         y += 1
     y += 0.6  # gap between structure groups
+Y_TOP = max(ypos)  # true y of the top data row (includes group gaps)
 
-# acceptance / fail / nominal lines
-ax.axvline(0.80, color=C["green"], lw=1.2, ls="--", zorder=1)
-ax.axvline(0.70, color=C["red"], lw=1.0, ls=":", zorder=1)
-ax.axvline(0.95, color="#AAAAAA", lw=0.8, ls="-.", zorder=1)
-ax.text(0.80, len(ypos) + 0.15, "PASS if CI\nintersects 0.80", fontsize=7,
-        color=C["green"], ha="center", va="bottom")
-ax.text(0.70, len(ypos) + 0.15, "FAIL if CI\nupper < 0.70", fontsize=7,
-        color=C["red"], ha="center", va="bottom")
-ax.text(0.95, len(ypos) + 0.15, "nominal\n0.95", fontsize=7, color="#888888",
-        ha="center", va="bottom")
+# acceptance / fail / nominal lines: drawn only through the data region;
+# labels sit in reserved headroom above the top row, side-anchored so that
+# no line strikes through text and no two labels collide.
+Y_LINE_TOP = Y_TOP + 0.55      # vertical lines stop below the label band
+Y_LABEL = Y_TOP + 0.75         # label baseline
+ax.vlines(0.80, -0.6, Y_LINE_TOP, color=C["green"], lw=1.2, ls="--", zorder=1)
+ax.vlines(0.70, -0.6, Y_LINE_TOP, color=C["red"], lw=1.0, ls=":", zorder=1)
+ax.vlines(0.95, -0.6, Y_LINE_TOP, color="#AAAAAA", lw=0.8, ls="-.", zorder=1)
+ax.text(0.695, Y_LABEL, "FAIL if CI\nupper < 0.70", fontsize=7,
+        color=C["red"], ha="right", va="bottom")
+ax.text(0.805, Y_LABEL, "PASS if CI\nintersects 0.80", fontsize=7,
+        color=C["green"], ha="left", va="bottom")
+ax.text(0.957, Y_LABEL, "nominal\n0.95", fontsize=7, color="#888888",
+        ha="left", va="bottom")
 
 # group brackets for structures
 for gi, m in enumerate(("E0", "E1", "E2")):
@@ -60,7 +65,7 @@ for gi, m in enumerate(("E0", "E1", "E2")):
 ax.set_yticks(ypos)
 ax.set_yticklabels(ylabels)
 ax.set_xlim(0.45, 1.03)
-ax.set_ylim(-0.6, len(ypos) + 1.05)
+ax.set_ylim(-0.6, Y_LABEL + 1.25)
 ax.set_xlabel("Coverage of central 95% credible interval (n = 50 runs per cell)")
 ax.tick_params(axis="y", length=0)
 for lbl, col in zip(ax.get_yticklabels(), ycolors):

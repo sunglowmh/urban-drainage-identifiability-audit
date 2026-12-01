@@ -241,3 +241,26 @@
 - **补充**：全文一致性复查发现 Note S1 引用 8 篇未出现在主稿参考文献列表的文献（Beven 2006；Beven and Binley 1992；Bonanno et al. 2022；Guilpart et al. 2021；Hassan et al. 2026；Huang and Zhao 2022；Wu et al. 2025；Zhong et al. 2023）——均为此前 doi.org CSL-JSON 核验过的真实文献（见 00_references_ems.md），因主稿文献列表精简而缺失。按 Springer 惯例在 SI 末尾新增 "Supplementary references" 节列出 8 条（格式与主稿一致，题名保持出版物原样）。
 - **不变性**：除编号更正与新增参考列表外，正文、SI 正文、任何数字与结论均无改动。
 - **影响范围**：supplementary_notes.md；本存档重打包为 v1.7.1。
+
+## I30 SI 参考列表合并去重与 Tanim 条目恢复（2026-12-01，转投 Hydrological Processes 准备）
+- **发现**：v1.7.1 的 supplementary_notes.md 中存在两个参考列表：旧版 SI 内嵌列表（9 条，含 Tanim et al. 2024、Beven 2006 等，EMS 时代遗留，在 S10/S11 节之间）与后加的 Supplementary references 节（8 条）重复 8 条。主稿正文与 SI 引用的 Tanim et al. 2024 在主稿 References 中无条目（11-19 冗余清理时删除）。
+- **修复**：删除旧内嵌列表；统一 Supplementary references 节置于 SI 末尾，按字母序补入 Tanim 条目（9 条：Beven 2006、Beven and Binley 1992、Bonanno et al. 2022、Guilpart et al. 2021、Hassan et al. 2026、Huang and Zhao 2022、Tanim et al. 2024、Wu et al. 2025、Zhong et al. 2023）。
+- **配套主稿改动（仓库外）**：SERRA 定制引用（Eskandaripour and Soltaninia 2026、Nguyen et al. 2025）删除，正文换为 (Crowley and Harrington 2026; Tanim et al. 2024)，SI S1 中 Nguyen 句同步改写；Crowley and Harrington 2026（Hydrol Process 40:e70509，doi.org/OpenAlex 核验）加入主稿 References。关键词 6 改 8（HP 要求）。
+- **不变性**：全部书目数据来自此前 doi.org CSL-JSON 核验记录（00_references_ems.md），无编造；除引用与列表调整外正文数字与结论无改动。
+- **影响范围**：supplementary_notes.md；本存档重打包为 v1.7.2。
+
+## I31 HP 适配性审计 P0 修复（2026-12-01，转投 Hydrological Processes 准备）
+- **审计依据**：HP Author Guidelines（onlinelibrary.wiley.com/page/journal/10991085/homepage/forauthors.html）逐项核查；审计报告落盘 submission_package/00_HP_guidelines_audit_2026-12-01.md。
+- **P0-1 新增文件**：novelty_statement_HP.md/.docx（HP 强制要求所有文章附 Novelty and International Appeal Statement 且单独上传；内容：首个针对真实雨水网络、把误差结构本身作为研究对象的事前注册审计 + 负结果的阳性对照设计 + C1–C4 可复用分类规则；国际意义：SWMM 型模型校准实践的普适性与协议可迁移性）。
+- **P0-2 脚注转正文（HP 禁止正文脚注）**：99_full_draft_serra.md §3.1 中辅助判据句（I_j ≥ 0.1 nats 及其与 R_j ≥ 0.5 的单调等价关系 I_j = −½ ln(1 − R_j)，对应 0.347 nats）由脚注 [^ijnote] 移入正文括号表达；§3.7 交叉引用 "(with its registered auxiliary transform: footnote 1)" 改为 "(with its registered auxiliary transform, I_j = −½ ln(1 − R_j))"。**文字内容逐字保留，仅位置迁移，登记忠实性陈述不变**；rebuild 后 footnoteReference = 0。
+- **P0-3 SI 参考文献分段**：supplementary_notes.md 末尾 Supplementary references 的 9 条条目间补空行（pandoc 将连续行折叠为单段导致 9 条挤入 1 段）；书目数据零改动。
+- **P0-4 Running title**：标题页补 "Running title: Error structure and identifiability"（35 字符，HP 要求 <40）。
+- **不变性**：摘要 227 词、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、正文引用 S1–S11 与 SI 编号对齐、28 条主文献全部被引——全部探针 15/15 PASS。
+- **影响范围**：99_full_draft_serra.md、supplementary_notes.md、manuscript_HP.docx、Supporting_Information_HP.docx、novelty_statement_HP.docx（新建）。GitHub 仓库同步 supplementary_notes.md 与本日志；**Zenodo v1.7.2 已发布（2026-12-01）**：DOI 10.5281/zenodo.24710327（concept 10.5281/zenodo.24162001），文件 ems_archive_v1.7.2.zip（16,186,401 B，MD5 3185b9bd878390cc0684e9203110903c 与本地一致），元数据 version=1.7.2、publication_date=2026-12-01、changelog 追加至描述头部。
+
+## I32 Figure 2 面板标识修复 + Graphical TOC 图选型 + v1.7.2 内容错位披露（2026-12-01，HP 投稿准备）
+- **Figure 2 杂散面板标识**：fig2_twin_acceptance.py 第 73 行对单面板图调用了 panel_label(ax, "a")，产生孤立的 "a" 标识（图无其他子图）；已删除该调用与未用导入并重新生成 figure2_twin_acceptance.png/.pdf，图内数据元素零改动（9 个 (hits/n, Wilson CI) 单元、三条参考线、图例均不变）。Fig 3/Fig 4 的 (a)/(b) 为真实双面板图，合法保留；Fig 1 无面板标识，核查通过。
+- **Graphical TOC 图选型**：graphicalabstract_HP.docx 原复用正文 Figure 3（热图）；HP 指南允许 GTOC 使用"a new image that summarizes the findings"，且 Wiley 惯例优先专用叙事图。改用 pre-generated figures/graphical_abstract.png（三联叙事：预注册审计设计 → 误差结构主导 68.3%/9.2%/0.9% → 判级≠预测技能 6/33、0/33），全部数字与正文核验一致；要点文字 57 词/2 句（≤80 词/3 句）不变。
+- **v1.7.2 内容错位披露**：ems_archive_v1.7.2.zip 构建于 12:00（P0 修复 15:14 之前），故已发布的 v1.7.2 内 supplementary_notes.md 仍为参考文献挤单段的旧版、integrity_log 无 I31。**以 v1.7.3 纠正**：zip 内更新 supplementary_notes.md（SI 参考文献逐条分段，书目零改动）、figures/figure2_twin_acceptance.png/.pdf（本条修复）、preregistration/integrity_log.md（I31+I32）；其余 526 个条目与 v1.7.2 逐字节一致。
+- **不变性**：主稿摘要 227 词、关键词 8、图 4 表 5、公式 (1)(2)(3)、S1–S11 交叉引用对齐全部复验通过；Figure 2 嵌入主稿的媒体 MD5（be618217）与重生成文件一致。
+- **影响范围**：figures/fig2_twin_acceptance.py、figure2_twin_acceptance.png/.pdf、graphicalabstract_HP.docx、supplementary_notes.md、本日志；GitHub 同步 figure2 与日志；Zenodo v1.7.3 发布。
