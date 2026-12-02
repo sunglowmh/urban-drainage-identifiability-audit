@@ -1,0 +1,133 @@
+{
+ "purpose": "B1 (R1-MAJOR1): MCMC cross-validation of the profile quasi-posterior on three representative cases",
+ "sampler_config": {
+  "family": "DEMC/DREAM-family (ter Braak & Vrugt 2008 style differential-evolution Metropolis, 10 chains, batched likelihood evaluation)",
+  "n_chains": 10,
+  "n_generations": 20000,
+  "burn_in": 6000,
+  "thin": 5,
+  "target": "exp(profile loglik) on the registered prior box; s2 (and tau for E2) profiled on the registered grids with the final-refinement-level anchor held fixed"
+ },
+ "agreement_rule": {
+  "mean": "|dmean| <= max(3 x MCSE, 0.5% prior width)",
+  "R_j": "|dR_j| <= 0.05",
+  "CI_bounds": "|d bound| <= 1% prior width"
+ },
+ "cases": [
+  {
+   "event": "ev01",
+   "model": "E1",
+   "all_agree": false,
+   "per_param": [
+    {
+     "param": "n1",
+     "d_R_j": -0.0451,
+     "d_mean_sd_units": 0.108,
+     "d_ci_low_pw_pct": 1.68,
+     "d_ci_high_pw_pct": 6.39,
+     "split_rhat": 1.0011,
+     "ess": 4838,
+     "n_total": 28000
+    },
+    {
+     "param": "n2",
+     "d_R_j": -0.0015,
+     "d_mean_sd_units": -0.18,
+     "d_ci_low_pw_pct": -1.42,
+     "d_ci_high_pw_pct": -0.07,
+     "split_rhat": 1.0028,
+     "ess": 3421,
+     "n_total": 28000
+    },
+    {
+     "param": "n3",
+     "d_R_j": -0.004,
+     "d_mean_sd_units": -0.106,
+     "d_ci_low_pw_pct": -1.78,
+     "d_ci_high_pw_pct": -0.22,
+     "split_rhat": 1.0016,
+     "ess": 4699,
+     "n_total": 28000
+    }
+   ],
+   "runtime_s": 235.1
+  },
+  {
+   "event": "ev05",
+   "model": "E0",
+   "all_agree": false,
+   "per_param": [
+    {
+     "param": "n1",
+     "d_R_j": -0.0222,
+     "d_mean_sd_units": 0.106,
+     "d_ci_low_pw_pct": 0.71,
+     "d_ci_high_pw_pct": 1.91,
+     "split_rhat": 1.0012,
+     "ess": 4928,
+     "n_total": 28000
+    },
+    {
+     "param": "n2",
+     "d_R_j": 0.0184,
+     "d_mean_sd_units": -0.046,
+     "d_ci_low_pw_pct": -2.01,
+     "d_ci_high_pw_pct": -3.8,
+     "split_rhat": 1.0014,
+     "ess": 6621,
+     "n_total": 28000
+    },
+    {
+     "param": "n3",
+     "d_R_j": 0.0003,
+     "d_mean_sd_units": -0.176,
+     "d_ci_low_pw_pct": -1.27,
+     "d_ci_high_pw_pct": -0.1,
+     "split_rhat": 1.0013,
+     "ess": 4339,
+     "n_total": 28000
+    }
+   ],
+   "runtime_s": 73.2
+  },
+  {
+   "event": "ev08",
+   "model": "E2",
+   "all_agree": true,
+   "per_param": [
+    {
+     "param": "n1",
+     "d_R_j": -0.0004,
+     "d_mean_sd_units": 0.114,
+     "d_ci_low_pw_pct": 0.09,
+     "d_ci_high_pw_pct": 0.38,
+     "split_rhat": 1.0017,
+     "ess": 5162,
+     "n_total": 28000
+    },
+    {
+     "param": "n2",
+     "d_R_j": -0.0001,
+     "d_mean_sd_units": -0.013,
+     "d_ci_low_pw_pct": 0.36,
+     "d_ci_high_pw_pct": 0.35,
+     "split_rhat": 1.0012,
+     "ess": 6531,
+     "n_total": 28000
+    },
+    {
+     "param": "n3",
+     "d_R_j": -0.0,
+     "d_mean_sd_units": 0.154,
+     "d_ci_low_pw_pct": 0.01,
+     "d_ci_high_pw_pct": 0.2,
+     "split_rhat": 1.0021,
+     "ess": 3920,
+     "n_total": 28000
+    }
+   ],
+   "runtime_s": 448.3
+  }
+ ],
+ "diagnostics_note": "split-R-hat and ESS computed on the (10 chains x kept draws) orientation from the archived chain files; ESS via Geyer initial-monotone positive sequence per chain, summed."
+}
