@@ -374,3 +374,11 @@
 - **不变性**：结构探针 38/38 + 语法探针 28/28 全 PASS；图 4 表 5、公式 (1)–(4)、摘要 281 词、关键词 8 不变。
 - **docx 重建**：manuscript_HP.docx + Supporting_Information_HP.docx（全检查 PASS）；影响 99_full_draft_serra.md（备份 .bak_adw）。
 - **发布**：SHA256SUMS.txt 重生成；GitHub Contents API 同步。Zenodo v1.7.7 维持暂缓。
+
+## I39c — 摘要审计与润色（paper-polish 规范轮，2026-12-02）
+
+- **审计结论**：四段式结构齐备（背景 2 句 / 方法 1 句 / 结果 2 句 / 结论 4 句），全部关键数据在位（68.3%/22%/78%/9.2%/6 of 33/+0.0006 m CI/0.29 mm/共模归因），结论与 §6 一致；无虚假信息，无空话。问题集中在语言层四点。
+- **修改（纯语言级，零数字/含义改动）**：①结果首句三层嵌套括号 → em-dash 同位结构并拆分（"— 22% … 78% …, against a perturbation-control median of 9.2% —"）；I38 反误导并置修复的语义完整保留（四个数字全部带标签、顺序不变），仅降嵌套；②"the flips concentrate/vanish"（现在时）→ "The flips concentrated/vanished"（与同段 moved/flipped 过去时对齐），"an effect that … attribute to" → 分号独立句 "placebo, common-mode, and sign-flip arms attribute this removal to…"；③结论区 "For practice, where…" → "Where…"（删冗余开场），"a single-model grading" → "a single-model verdict"（句内 grading 三现解除）；④同位语标点（", nine of 11 events" → ": nine of 11 events"）与 serial comma（"Code, data, and outputs"）。
+- **词数**：摘要 281 → 280；主稿 17,133 → 17,132。
+- **探针**：p5_g10_probe.py G2 锚点随句式更新（语义条件不变：78% 与 perturbation-control median 须带标签共存）；双探针 66/66 PASS；docx 重建 PASS。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
