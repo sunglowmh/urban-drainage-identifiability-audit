@@ -391,3 +391,11 @@
 - **探针**：p5_sc_probe.py 对 §1 的依赖（`contribution` 词、`## 2.` 前须含 `sign-flip`）核实未触碰；双探针 66/66 PASS；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）。
 - **悬置建议（未执行，待裁决）**：(a) 可行性三联句若愿进一步凝练可整句删除，但 Razavi et al. 2012 将从全文消失（需同步删参考文献条目），Crowley et al. 2025 / Barco et al. 2008 在 §5.3/§5.4 各有承载——纯语言轮不动引文装置；(b) §1 未显式陈述「误辨识的实践代价」（后验收缩被误读 → 预测过度自信），属内容增补，留待作者决定。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
+
+## I41 — §2 审计与润色（paper-polish 规范轮，2026-12-02）
+
+- **审计结论**：§2 无经典 AI 高频词（唯一 "robust" 命中为正当科学脆弱性陈述 "not robust to the forcing correction"）；全部数字与注册诚实资产（筛选规则恒定声明、修正管道独立性声明、J_e 不入选择/判级声明）在位未触碰。感知 AI 味来自结构层：孤行单句段、术语同义轮换、句内逻辑冗余。
+- **修改五组（全部保义）**：①§2.1 孤行段合并——糙率分区句（"Roughness is parameterized in three spatial zones (§3.1)…"）并入模型构建段（置于动波求解句与锚事件模拟句之间），消除连续两个单句孤行段；②主谓一致——§2.2 "no data … is used" → "are used"（对齐 I38 "Raw telemetry data are" 复数裁定）；③ev05 段去重——"the 27–29-station range applies to the other ten events" 被 "One event departs from this range" 逻辑蕴含，按 state-once 原则删（两sentence合并为 "…insufficient observations, so ev05 results arise from a low-coverage event."）；④定语连字符统一——§2.3 "the 15-gauge areal mean series" → "areal-mean series"（对齐 §2.1/表 2 注两处）；⑤术语同义轮换消除——§2.1 "candidate observation sites" → "candidate stations"（与 §2.2、Fig. 1 题注用词统一）；另 "we state the responses it can plausibly affect" → "the model responses it can plausibly affect"（精确化）。
+- **词数**：§2 2,040 → 2,030（whitespace 口径，净 −10）；全稿 section-sum 16,409 → 16,399。凝练幅度小的原因同 I40：§2 为数据/方法节，前轮（十项就绪度评级"准备就绪"）已高度压实，进一步删减将触碰注册诚实资产或技术精确性。
+- **探针**：双探针 66/66 PASS；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
