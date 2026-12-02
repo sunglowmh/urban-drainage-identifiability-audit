@@ -811,7 +811,7 @@ the tested threshold. Four conclusions follow.
 
 *1. Grading conclusions are error-model conditional, with a mechanism
 supported at the data-adjustment level.* Across three error
-structures, posterior means for the same events and data moved by a median of 68.3% of the prior width, and 6 of 33 event–parameter gradings flipped, concentrated in the upstream-zone parameter, with none under the downstream zone. A datum-offset correction arm is consistent with all six flips arising from station-level additive offsets absorbed by the flexible structures: after removing per-station median offsets, all 33 units pass under all three structures and median drift falls to 39.0% of the prior width (post hoc, fresh-grid re-run; §4.5). Companion placebo, common-mode, and sign-flip arms attribute the flip removal to the network-level common-mode offset component rather than station-specific pairing — 32 of 33 passes under common-mode removal alone, and 14 of 33 failures with the offset-explicit structure E2 unchanged under sign reversal (Supplementary Note S10.10). The drift concentrated in lower-information events (§4.2), and the
+structures, posterior means for the same events and data moved by a median of 68.3% of the prior width, and 6 of 33 event–parameter gradings flipped, concentrated in the upstream-zone parameter, with none under the downstream zone. A datum-offset correction arm is consistent with all six flips arising from station-level additive offsets absorbed by the flexible structures: after removing per-station median offsets, all 33 units pass under all three structures and median drift falls to 39.0% of the prior width (post hoc, fresh-grid re-run; §4.5), and companion placebo, common-mode, and sign-flip arms attribute the removal to the network-level common-mode offset component rather than station-specific pairing (Supplementary Note S10.10). The drift concentrated in lower-information events (§4.2), and the
 error-structure axis exceeded both registered controls on the descriptive prior-width
 metric (§4.3). Two twin replications bound the finding from both sides: at 2.5× forcing no grading changes across structures in any of the 102 case-by-parameter cells (though the same runs show that strong forcing can mask structural error in ranking-based diagnostics), and at half forcing the frozen thresholds fail the flexible structures on data generated under their own structure (§4.2; Supplementary Notes S6, S10.7), so the six flips — all in the low-information regime — carry an
 excitation-dependent threshold component alongside the offset mechanism, and the
@@ -838,7 +838,7 @@ holdout task: the combination the Introduction found missing. The procedure can 
 model families, and parameterizations, though its thresholds and twin designs
 require re-validation in each new system. As a minimal commitment, the offset diagnostic of Box 1 (§5.3) can be run on any existing calibration output at no simulation cost: it needs only the observed series and the per-station residual offsets that most calibration workflows already compute. Whether the negative prediction
 finding generalizes, and what observation sources beyond in-sewer water
-levels would change, remain open.
+levels would change it, remain open (§5.5).
 
 These conclusions hold for one model family, three roughness parameters, a 30-station water-level network, and 11 events in a single city. Until high-information tests exist, identifiability statements used in acceptance or
 reporting contexts should travel with their error-model conditions attached.
