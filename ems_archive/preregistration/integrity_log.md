@@ -467,3 +467,10 @@
 - **构建勘误**：ems_archive/.git/（GitHub 镜像仓库）在打包时排除；ems_archive/supplementary_notes.md 为过期副本（Dec 1 版），打包前已同步为当前 SI（42,295 → 56,949 B，S10.10/S11 在位校验通过）。
 - **元数据**：version=1.7.7、publication_date=2026-12-02、changelog 前置（六点摘要）；标题/作者/license/related_identifiers 继承 v1.7.6。
 - **GitHub 同步**：integrity_log.md + SHA256SUMS.txt（本条目）。
+
+## I49 — Graphical Abstract 拆分为两文件提交（2026-12-02）
+
+- **要求**：GA 及其文字说明分为两个文件提交；图片文件须为纯图（不含图外文字）PDF。
+- **交付 1（图片文件）**：submission_package/GraphicalAbstract_image_HP.pdf —— 由 fig_graphical_abstract.py 重新生成（程序化 matplotlib 渲染，符合 EMS 无生成式 AI 图政策；所有数字为注册稿件值：68.3%/9.2%/0.9%、6/33 flips、0/33 holdout、30 gauges/11 events，与 I43 一致性核查口径一致）。单页矢量 PDF，737.28×295.2 pt = 26×10.4 cm（EMS 最小 5×13 cm 的 2 倍设计尺寸），300 dpi PNG 同步再生（3072×1230 px ≥ 1328×531 最低要求）；PDF 内文本层为图内标签本身（pdf.fonttype 42 矢量文字，图外无任何文字）。PNG 视觉核查：三面板完整、无遮挡/截断、数字清晰。
+- **交付 2（文字说明文件）**：submission_package/GraphicalAbstract_text_HP.docx —— 纯文字版（标题 + 作者块 + "Text description of the graphical abstract" 标注句 + 说明段；inline shapes = 0，即不含图片）；源文件 graphicalabstract_text_HP.md 新建，build_aux_docx.py 的 DOCS 增加该对（md→docx 构建链覆盖）。原组合版 graphicalabstract_HP.docx 保留（重嵌再生后的 PNG）。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7（I48）不变——GA 拆分属投稿包组织，不触发归档包重发。
