@@ -1,0 +1,85 @@
+{
+ "purpose": "B8c: datum-offset correction arm re-run with FRESH adaptive grids (registered invert_real pipeline); original-arm reproduction check included; 3-draw station-shuffled placebo on fresh grids; zero new SWMM simulations. Summary recomputed post hoc from the archived CSV after a JSON-string parse fault in the original summary step (all 165 inversions completed and archived before the fault).",
+ "n_inversions": 165,
+ "flip_cells_fresh": [
+  {
+   "cell": "ev01-n1",
+   "E0_Rj_orig_fresh": -0.5185,
+   "E0_Rj_corr_fresh": 0.9872,
+   "E0_corr_pass": true,
+   "E0_placebo_Rj": [
+    0.951,
+    0.994,
+    0.985
+   ],
+   "E0_placebo_pass_frac": 1.0
+  },
+  {
+   "cell": "ev02-n1",
+   "E0_Rj_orig_fresh": -0.3457,
+   "E0_Rj_corr_fresh": 0.9815,
+   "E0_corr_pass": true,
+   "E0_placebo_Rj": [
+    0.903,
+    0.025,
+    0.982
+   ],
+   "E0_placebo_pass_frac": 0.67
+  },
+  {
+   "cell": "ev03-n1",
+   "E0_Rj_orig_fresh": -0.1285,
+   "E0_Rj_corr_fresh": 0.9315,
+   "E0_corr_pass": true,
+   "E0_placebo_Rj": [
+    0.927,
+    0.895,
+    0.006
+   ],
+   "E0_placebo_pass_frac": 0.67
+  },
+  {
+   "cell": "ev04-n1",
+   "E0_Rj_orig_fresh": 0.1654,
+   "E0_Rj_corr_fresh": 0.9776,
+   "E0_corr_pass": true,
+   "E0_placebo_Rj": [
+    0.989,
+    0.972,
+    0.323
+   ],
+   "E0_placebo_pass_frac": 0.67
+  },
+  {
+   "cell": "ev05-n2",
+   "E0_Rj_orig_fresh": 0.441,
+   "E0_Rj_corr_fresh": 0.9712,
+   "E0_corr_pass": true,
+   "E0_placebo_Rj": [
+    0.835,
+    0.6,
+    0.946
+   ],
+   "E0_placebo_pass_frac": 1.0
+  },
+  {
+   "cell": "ev06-n1",
+   "E0_Rj_orig_fresh": -0.2528,
+   "E0_Rj_corr_fresh": 0.9854,
+   "E0_corr_pass": true,
+   "E0_placebo_Rj": [
+    0.605,
+    0.987,
+    0.869
+   ],
+   "E0_placebo_pass_frac": 1.0
+  }
+ ],
+ "n_grading_changes_orig_to_corr_fresh": 7,
+ "n_cells_all_pass_under_corr_fresh": 33,
+ "n_grading_changes_orig_to_placebo_per_draw": [
+  9,
+  5,
+  7
+ ]
+}
