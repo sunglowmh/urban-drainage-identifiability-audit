@@ -28,7 +28,7 @@ correction; placebo, common-mode, and sign-flip arms attribute this removal to t
 network-level common-mode offset component. Yet no holdout task met the pre-registered 5% skill threshold (a
 non-detection established on a low-information event set: nine of 11 events),
 and pooled posterior-minus-prior CRPS skill was slightly degraded (+0.0006 m, 95%
-confidence interval [+0.0004, +0.0009]), with detectability confined to improvements above 0.29 mm.
+confidence interval [+0.0004, +0.0009]), with detectability confined to improvements above 0.29 mm at 80% power.
 Identifiability grading is therefore error-model conditional, and contraction does
 not certify predictive benefit, though non-detection is not equivalence. Calibration
 remains the basis for usable posterior prediction; what these results delimit is the
@@ -64,7 +64,8 @@ inference (Razavi et al. 2012) supply the required machinery.
 The assumed error structure is part of the inference itself: the likelihood determines
 how error is partitioned between parameters and noise. In
 catchment hydrology, a formal-likelihood lineage has built this argument over three
-decades, from Bayesian total error analysis (Kuczera and Parent 1998; Thyer et al. 2009)
+decades, from generalized likelihood uncertainty estimation (Beven and Binley 1992)
+and Bayesian total error analysis (Kuczera and Parent 1998; Thyer et al. 2009)
 through likelihoods for correlated, heteroscedastic residuals (Schoups and Vrugt 2010;
 Evin et al. 2013, 2014; lineage reviewed in Supplementary Note S1, Supporting Information). In urban drainage, Del Giudice et al. (2013, 2015) are an explicit partial precedent: an autoregressive treatment of persistent bias yields markedly more reliable flow
 predictions, and remaining bias redistributes between structural deficit and input
@@ -834,7 +835,9 @@ It folds error-structure sensitivity into identifiability grading and
 separates grading from held-out prediction within one frozen framework,
 through twin-calibrated thresholds,
 frozen decision rules, event-cluster uncertainty, and a pre-registered
-holdout task: the combination the Introduction found missing. The procedure can be tested and adapted in other networks,
+holdout task: the combination the Introduction found missing. To our knowledge, it is the
+first pre-registered audit to treat the observation error structure itself as the
+object of study in a real urban drainage network. The procedure can be tested and adapted in other networks,
 model families, and parameterizations, though its thresholds and twin designs
 require re-validation in each new system. As a minimal commitment, the offset diagnostic of Box 1 (§5.3) can be run on any existing calibration output at no simulation cost: it needs only the observed series and the per-station residual offsets that most calibration workflows already compute. Whether the negative prediction
 finding generalizes, and what observation sources beyond in-sewer water
@@ -848,6 +851,8 @@ reporting contexts should travel with their error-model conditions attached.
 Bárdossy A, Anwar F (2023) Why do our rainfall–runoff models keep underestimating the peak flows? Hydrol Earth Syst Sci 27:1987-2000. https://doi.org/10.5194/hess-27-1987-2023
 
 Barco J, Wong KM, Stenstrom MK (2008) Automatic calibration of the U.S. EPA SWMM model for a large urban catchment. J Hydraul Eng 134:466-474. https://doi.org/10.1061/(ASCE)0733-9429(2008)134:4(466)
+
+Beven K, Binley A (1992) The future of distributed models: model calibration and uncertainty prediction. Hydrol Process 6:279-298. https://doi.org/10.1002/hyp.3360060305
 
 Beven KJ (2025) A short history of philosophies of hydrological model evaluation and hypothesis testing. WIREs Water 12:e1761. https://doi.org/10.1002/wat2.1761
 
