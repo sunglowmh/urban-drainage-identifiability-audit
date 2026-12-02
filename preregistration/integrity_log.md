@@ -313,3 +313,20 @@
 - **docx 重建**：manuscript_HP.docx + Supporting_Information_HP.docx，构建检查全 PASS（行号、eq #S(1)、字体、表格边框、页眉规则）。
 - **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_c12）、两个 docx。
 - **发布**：GitHub 同步（Contents API）；Zenodo v1.7.7 **暂缓**——CRITICAL 修复轮仍在进行（S-C2~C7 结构项与 Top-10 语法清扫待做），待用户宣布本轮完成后统一发布，避免版本碎片。
+
+## I37 — S-C2~C7 结构修订轮 + datum 臂机制判别实验链 B8/B8b/B8c/B8d/B8e（2026-12-02）
+
+- **触发**：第二轮编辑审查报告（00_HP_editorial_review_2026-12-02.md）六项结构项 S-C2~S-C7；其中 S-C2（datum 臂无 Methods 归属）在执行中牵出 I35/B2 的遗留数据错误，升级为真实嵌套实验链。
+- **B2 遗留错误纠正（数据级）**：I35/B2 写入 §4.5 的"机械伪影排除"句误用了 xev_raw_corr.json（修正强迫臂，预注册 A27、7 事件）冒充 datum 臂，且 per-struct 中位实为 per-parameter 中位。真实 datum 臂数字（datum_arm_grading.csv 重解析）：E0 中位 R_j 0.870→0.990（32/33 升）、E1 0.922→0.982（33/33 升）、E2 0.970→0.964（27/33 降）；6 个翻转格 E0 R_j 由 −0.52~+0.44 升至 +0.92~+0.98。B2 结论"机械伪影被数据排除"不被 datum 臂支持，已从稿件撤回并以 B8x 判别链替代。
+- **实验链（全部推理层重算，零新水力模拟；脚本 p5_b8*.py，输出 ems_archive/output/p2/gate10/datum_*）**：
+  - **B8 幅值匹配安慰剂**（站间重排，10 draws，种子 20261202+ev_idx·100+k，archived 网格）：6 翻转格 60 次抽取通过 85%（per-cell 0.6–1.0），每 draw 5–7 次标签变化；各结构中位 R_j 与真校正同向（E0 0.870→0.979 等）。重排保均值 → 安慰剂≈共模分量移除，非逐站配对移除。
+  - **B8b archived 判别臂**（common-mode / sign-flip / "true" 全局网格）：P4 臂脚本缺陷（shifted_bundle 无 "true" 分支，实际评估未校正似然）致"全局网格下翻转存活"为假警报，已识别并废弃该读数。
+  - **B8c fresh 网格重跑**（注册 invert_real，165 次反演 + 3-draw 安慰剂，种子 …+50+k）：原始臂复现校验 R_j 与注册档案完全一致（ev01/E0 [−0.5185, 0.879, 0.8702]）；校正臂 33/33 全通过、7 次标签变化（6 翻转 + ev02-n1/E1）；fresh 安慰剂与 archived 同型。
+  - **B8d fresh 均值臂**：真校正 median drift **39.0%** 先验宽（archived 网格 53.9% 系未校正臂平坦后验粗网格高估，已在 §4.5 与 S10.10 双注）；common-mode 臂 drift 64.2%、32/33 通过（唯一残余失败 ev05–n₂/E0，R_j=0.48）→ **翻转消除由共模分量承载，drift 下降主要由站特异性分量承载**。
+  - **B8e fresh sign-flip 臂**（O+d，共模误差加倍）：E0 中位 R_j 0.870→0.766、E1 0.922→0.875、E2 0.970→0.971（b_i 吸收，不动）；33 单元中 14 失败（19 全通过），6 翻转格全部回退 + 8 新增失败集中于 E0/E1。
+- **机制结论（写入 §4.5/§6/S10.10）**：翻转消除的可归因量为**网络级共模偏移分量**而非逐站配对；判级响应随注入偏移的符号与共模含量按吸收账户预测方向移动，且唯一显式偏移项结构 E2 对操纵免疫；校正臂 R_j 上升使方差锐化对 R_j 变化幅度的贡献不能排除，但 sign-flip 表明该效应非"操纵加性结构"的泛化后果。
+- **结构项落点**：S-C2 新增 §3.8（Eq. (4)，注册状态如实声明 post hoc）；S-C3 拆分 §4.5/§4.6（§4.6 一句桥接替代复述）；S-C4 §4.4 末新增 Predictive variance decomposition 段（archive 核验数字）；S-C5 冗余删减（68.3% 八处→一次声明多处引用；低激励/正控制/重复句法全部改指针，回收约 1.5–2 页）；S-C6 §3.5 前置结果改为 "as registered; comparison reported in §4.3"；S-C7 §3.1 I_j 承诺兑现（SI 新增 S10.9 + Table S5，33 行×3 结构，与存档 info 值逐格核验一致）。
+- **SI**：新增 S10.9（I_j 表）、S10.10（B8x 链完整记录：目的/种子/脚本/输出/解释/局限四条）；S10 头部同步。
+- **不变性**：回归探针 38/38 PASS（含 6 项 S-C 数字锚、章节编号连续性、§x.y 与 S*.* 交叉引用、图表文件、Table 5 datum 行 39.0%、无 PENDING 残留）；摘要/贡献/§5 局限段/结论 1 的机制表述同步为共模口径；图 4 表 5；关键词 8。展示公式 (1)(2)(3)→**(1)–(4)**（新增 Eq. 4），build_docx.py eq_numbers 3→4。
+- **docx 重建**：manuscript_HP.docx（4 展示公式、4 图、全检查 PASS）+ Supporting_Information_HP.docx；影响 99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_sc）、build_docx.py。
+- **发布**：GitHub Contents API 同步（git push 持续 502）；SHA256SUMS.txt 重生成；Zenodo v1.7.7 维持暂缓，待用户宣布本轮（含 Top-10 语法清扫）完成后统一发布。
