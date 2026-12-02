@@ -286,3 +286,20 @@
 - **不变性**：摘要 261 词、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、脚注 0、Running title 35 字符、SI 参考 9 条、S1–S11 主文引用全对齐（S10.7 为 S10 子注）；回归探针 26/26 实质 PASS（1 条 FAIL 为探针自身匹配 S4 头部的误报，已人工核验）。
 - **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md、novelty_statement_HP.md/.docx、manuscript_HP.docx、Supporting_Information_HP.docx、p4_c2b_stage1_runs_low.py、p4_c2b_stage2_grade_low.py（新）、output/p2/twin_low/（121 运行）、output/p2/gate10/c2b_low_stage2_*（归档副本）。备份：*.bak_a15 / *.bak_a4 / *.bak_a2。
 - **发布**：GitHub 同步（Contents API commit 3ad6253；git push 持续 502）+ Zenodo v1.7.5 DOI 10.5281/zenodo.24714868（533 条目 = v1.7.4 的 529 + 2 脚本 + 2 结果文件；MD5 39c426e8195ed3cd…）。
+
+## I35 B 组修订轮：MCMC 交叉验证 + 替代种子 twin + 四项文本修订（2026-12-01，HP 投稿前修改；模拟评审路线图 B 组执行）
+- **背景**：五席模拟评审路线图 B 组（7 项"强烈建议"）执行；B2 措辞降级部分已在 I34/A2 完成，本轮补齐其余各项。
+- **B1 MCMC 交叉验证（真实新计算，零新水力模拟）**：`p5_b1_mcmc_check.py` 对 3 个代表案例（ev01/E1 边界堆积、ev05/E0 低覆盖翻转单元、ev08/E2 高信息一致）以 DREAM 族差分进化 Metropolis（ter Braak & Vrugt 2008；10 链 × 20,000 代、燃烧 6,000 代自适应、thinning 5、28,000 保留样本/案例）采样与注册网格完全同构的目标密度（exp(profile loglik) 于先验盒；s²/τ 在注册网格上 profile，s² 锚固定于最终细化层）。管线内置复现校验：网格重算与 xev_raw_v2 登记 max|ΔR_j|=0.0000、max|Δmean|≤2.7e-7。
+  - **结果**：9 个（案例×参数）对比全部一致——后验均值差 ≤0.18 个后验 sd；R_j 差 ≤0.045（最大在边界堆积 ev01/E1 n₁：0.830 vs 0.785）；split-R-hat ≤1.003、ESS 3,400–6,600；**9 个判级标签全部与网格一致**（含两个阈值邻近格：ev05–n₂ 0.441/0.459 均 FAIL、ev01–n₁ 0.830/0.785 均 PASS）；95% CI 端点 8/9 差 ≤1.9% 先验宽，唯一例外为 ev01/E1 n₁ 上端点（6.4% 先验宽 ≈0.5 sd，边界格分辨率极限，不影响任何标签/矩）。预声明绝对宽度一致性规则对弥散/边界案例偏严（规则以 sd 口径报告而非二元判定），已在 SI 声明。
+  - **落点**：§3.1 一句 + SI 新增 S10.8.1；链样本 `output/p2/mcmc_check/*_draws.npy` 保留于项目输出树，汇总归档 `output/p2/gate10/mcmc_check_*.json`。
+- **B7 替代种子 twin 复现（真实新计算，零新水力模拟）**：`p5_b7_twin_altseed.py` 以注册种子集 {0..9} 之外的种子 {10,11}（RNG 流不相交：case_id*1000+700+seed）重跑注册 twin 全管线（同 90-LHS 设计/注入水平/24 点 W 底图/冻结 A25 阈值），34 案例 × 3 结构 = 102 次反演。汇总段字符串解析缺陷致脚本尾 crash，102 次反演已全部落盘后从存档 CSV 事后重算汇总（已在 summary note 披露；脚本已修复可复跑）。
+  - **结果**：E0/E1 对角判级率与注册值差 ≤0.05（E0 1.00/1.00/1.00 vs 0.95/1.00/1.00；E1 0.90/0.90/1.00 vs 0.95/0.90/1.00）；对角覆盖率小样本（n=10–14）模式一致（E0 0.90–1.00、E1 0.80–0.90、E2 0.71–1.00）。唯一可见差异：E2–n₁ 对角判级率 0.57 vs 注册 0.93——全部不一致案例落在冻结切点 0.14 以内（R_j 0.365–0.464），与该格已登记 MARGINAL 反保守状态一致，强化"判级=连续统计量离散化、近阈值行为样本/种子敏感"的主线。
+  - **落点**：SI 新增 S10.8.2；Data availability 补版本化 DOI（concept 24162001 + 当前版 24714868）与 SHA256SUMS/替代种子输出披露；归档 `output/p2/gate10/twin_altseed_*`。
+- **B2 修正臂机械效应**：定量核查（63 格 = 7 受影响事件 × 3 结构 × 3 参数，xev_raw_v2/corr + matrixA_stats 复算）：中位 R_j 几乎不变（E0 0.884→0.888、E1 0.935→0.960、E2 0.984→0.985），下降格（56%）多于上升格（44%）——DA-M3"修正臂机械抬升 R_j"担忧被数据排除。落点：§4.5 三号限定句 + §6 结论 1 "(post hoc; a mechanical variance-sharpening reading is excluded…)"。
+- **B3 ev05 依赖**：表 5 Grading 行注明 6 翻转中 1 个位于低覆盖事件 ev05、剔除后 5/30（S11 已有数字，正文表 5 挂接）。
+- **B5 退化路径**：Box 1 新增 *(v) Degraded mode (no twin facility)*——无 twin 设施时 (i)+(iii) 仍完全可执行，判级语句按 C2 条件级（§3.7）解读而非绝对阈值。
+- **B6 Beven 2025 实质对话**：§5.1 末新增一段——twin 阈值=预设拒绝域的同构（Beven 2025 假设检验观）；审计增加的维度：拒绝域本身条件于误差结构（§4.2）与激励 regime（S10.7），同一真实事件可在不同似然下被"拒绝/接受"；受检验的是模型–误差结构–数据联合构型。引文 Beven 2025 已在主稿 References。
+- **B4 全池判级（用户裁定本轮不做）**：27 个未选事件 × 114 运行（90 LHS+24 验证）= 3,078 次 SWMM，实测吞吐 ~1.4 次/分 ≈ 37 h CPU；经询问用户裁定登记为未来工作，落为 §5.5 第七条扩展句（"Seven extensions"）。
+- **不变性**：摘要 267 词（≤300）、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、脚注 0、Running title 35 字符、S1–S11 主文引用对齐；SI 参考列表 9→10 条（新增 ter Braak & Vrugt 2008，doi.org/Crossref CSL-JSON 核验：Stat Comput 18:435-446, DOI 10.1007/s11222-008-9104-9）；回归探针 6+16 项 PASS。
+- **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md、manuscript_HP.docx、Supporting_Information_HP.docx（重建）；新脚本 p5_b1_mcmc_check.py、p5_b7_twin_altseed.py；输出 output/p2/mcmc_check/、output/p2/twin_altseed/（归档副本至 gate10/）；preregistration/SHA256SUMS.txt（新建，发布前重生成）。
+- **发布**：GitHub 同步 + Zenodo v1.7.6（本条登记后执行，DOI 回填待发布）。
