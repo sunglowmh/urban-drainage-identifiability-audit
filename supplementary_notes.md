@@ -463,6 +463,14 @@ E1 3.9 × 10⁻⁵ → 3.8 × 10⁻⁶; E2 2.6 × 10⁻⁴ → 2.6 × 10⁻⁵ m
 is positive (degradation) in 29 of 33 units and in 10 of 11 events under E2. The E2
 degradation is therefore systematic rather than Monte-Carlo noise.
 
+**MDE₈₀ derivation (companion to §4.4).** The event-cluster bootstrap standard
+error of the pooled paired mean is SE = 1.04 × 10⁻⁴ m (B = 10,000, seed 20261112;
+resampling unit = event, 11 clusters, within-event model pairing preserved). The
+minimum detectable effect at 80% power under a two-sided test at α = 0.05 is
+MDE₈₀ = (z₀.₉₇₅ + z₀.₈₀) · SE = (1.96 + 0.84) × 1.04 × 10⁻⁴ m ≈ 0.00029 m, i.e.
+0.29 mm on the observed event CRPS scale (0.054–0.104 m; §3.5). The boundary applies
+to the pooled mean only, with no per-event power statement implied.
+
 ### S10.5 Acceptance-matrix robustness: by-truth clustering and a variance-matched E0 arm
 
 The n = 50 runs per acceptance cell (§4.1) group into 5 truth triplets, so a simple
@@ -516,6 +524,13 @@ probability integral transform).
 Prior-predictive reference values (same folds, medians): CRPS 0.0729/0.0731/0.0737 m;
 coverage 90% 0.858/0.836/0.876; width 90% 0.382/0.326/0.431 m; Brier
 0.1835/0.1844/0.1845 (E0/E1/E2).
+
+**Per-structure improvement-rate detail (companion to §4.4).** Improvement rate
+= (prior − posterior CRPS)/prior CRPS, negative values indicating worse posterior
+than prior performance. Median rates: −0.2% (E0), −0.5% (E1), −2.1% (E2). Events
+with any positive improvement: 3 of 11 for E0 (maximum +0.5%), 1 of 11 for E1
+(+0.6%), and 1 of 11 for E2 (+1.7%). Per-structure worst cases: −1.6% (E0), −2.5%
+(E1), −4.4% (E2).
 
 ---
 
