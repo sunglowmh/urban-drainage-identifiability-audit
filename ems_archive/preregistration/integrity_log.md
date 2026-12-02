@@ -408,3 +408,13 @@
 - **词数**：§3 4,419 → 4,387（whitespace 口径，净 −32）；全稿 section-sum 16,399 → 16,367。
 - **探针**：双探针 66/66 PASS；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
+
+## I43 — §4 审计与润色（paper-polish 规范轮，2026-12-02）
+
+- **数据—结论一致性核查**：逐项比对通过——68.3% 中位漂移及分参数值在 §4.2/表 5/摘要三处一致；六个 flips 清单在 §4.2/§4.6/表 5 一致且全部落于 ev01–ev06；区间 [+0.0004, +0.0009] m 与 "0.4–0.9 mm" 陈述一致；"22% vs 78%" 分层与 ev00/ev08 的 J_e 前二一致；E0 判级 5/11 与 27/33+6/33 拆解自洽；MDE 0.29 mm 与 "order of magnitude below" 5% 判据一致；39.0%/53.9% fresh/archived 双值均有归因。无脱节。
+- **分析充分性**：五项 construction/coverage 敏感性检查、positive control（双激励水平 + 内嵌阴性对照）、MC 误差合成、CRN 变体、MDE 边界齐备；充分。
+- **修改三处（保义）**：①§4.4 LOEO 开头的前向引用 "(5 of 30 twin diagonal units)" 删（positive control 段已完整陈述该数字，state-once）；②§4.4 阈值链压缩——"and none reaches the twin anchor median of 3.1% cited above" 被 "no task would meet even a 2% threshold" 蕴含，改为 em-dash 同位语 "— below the twin anchor median of 3.1% cited above —"；③表达模糊修复——"supporting the median transfer rule" → "supporting the transfer rule on which the reported medians rest"（该规则是 §3.5 的 nuisance-parameter transfer 规则，原表述易误读为"关于中位数的规则"）。
+- **未动项（有意）**：§4.1 G4 锚定句 "verdict includes two MARGINAL cells…"（压缩收益仅 3 词，不动探针锚点）；§4.2 "(and ev00 for its E1–E2 pair)"（底层数据在 SI 文本不可见、指向 archived 数据，按忠实性原则不改数据句，已向用户标注建议核对）；全部注册诚实资产与 I37 回填成果。
+- **词数**：§4 5,100 → 5,100（whitespace 口径；字母词 5,178 → 5,176，净 ±2）；全稿 section-sum 不变 16,367。
+- **探针**：双探针 66/66 PASS；docx 重建 PASS。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
