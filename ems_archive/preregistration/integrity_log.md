@@ -436,3 +436,14 @@
 - **词数**：§6 字母词 741 → 719（净 −22）；全稿 section-sum 16,357 → 16,336。
 - **探针**：双探针 66/66 PASS；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
+
+## I46 — 跨文档一致性修复轮（A+B 级执行，2026-12-02）
+
+- **触发**：跨文档一致性检查报告（submission_package/00_HP_crossdoc_consistency_check_2026-12-02.md）裁决执行 A+B 级，C 级四项维持待裁决。
+- **A 级两处**：①主稿 Data availability "Tables S1–S4" → "Tables S1–S5"（I37 加入 Table S5 时漏更新范围声明；SI 实有 S5 且主稿 §3.6 引用之）；②cover letter "; raw telemetry derive from the openly available" → "; raw telemetry data derive from the publicly available"（主谓对齐 I38 "Raw telemetry data are" 裁定 + available 措辞对齐主稿；首轮替换误引入句中大写 Raw，已自纠）。
+- **B 级六处**：③摘要 "contingent on the error model" → "error-model conditional"（统一至 §6 结论 1 标题/GA 用语）；④cover letter "twin-experiment-derived" → "twin-calibrated"（术语基准统一）；⑤cover letter 结果句时态对齐摘要（concentrate/vanish → concentrated/vanished，I39c 口径）；⑥GA、cover letter、novelty 三处 "a median 68.3%" / "(median 68.3%" → "median of 68.3%"（正规化）；⑦Highlights #2 溯源更正（0.9% 不在摘要，改指 §4.3/Table 5 末行）；⑧Highlights 头备注字符数 84/82/82/82/83 → 84/82/82/80/83（实测 #4 = 80，复核日期更新 2026-12-02）。Highlights 提交块五条未动。
+- **工具链新增**：build_aux_docx.py（python-docx，md→docx 重建 cover letter/GA/novelty，复用原 docx 样式模板，处理折行段落合并、内联粗斜体、GA 图片 width=6.3in）——辅助材料 docx 首次纳入构建链，md 成为唯一事实源。
+- **docx**：主稿+SI 经 build_docx.py hp 重建 PASS（8 检查全 True，4 公式/4 图）；三辅助 docx 重建后段落结构对齐原版（12/5/7 paras，GA 图在位），8/8 关键句验证 PASS。
+- **探针**：双探针 66/66 PASS（摘要 G2 锚点未触碰）。
+- **词数**：主稿摘要 −4 词（contingent on the error model → error-model conditional）；section-sum 16,336 → 16,332。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步（主稿/SI 主 docx/SI docx/cover letter md+docx/GA md+docx/novelty md+docx/integrity_log/SHA256SUMS）；Zenodo v1.7.7 维持暂缓。
