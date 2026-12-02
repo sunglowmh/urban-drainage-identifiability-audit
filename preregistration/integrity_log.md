@@ -360,3 +360,17 @@
 - **正文脚本名清除**：§4.4 方差分解段末 "Scripts and outputs: p4_c2a_crps_decomp.py, p3_ra7_w_floor.py (archived repository)" 删除——主文其余部分零脚本名（Data availability 声明已承载归档指向），与全文体例统一；脚本溯源移至 S11 新增 "Predictive variance decomposition provenance" 块（脚本名 + 输出文件 crps_decomposition_summary.json / w_floor_summary.json，沿用 S10.7/S10.8/S10.10 的 SI 体例）。
 - **不变性**：双探针 0 FAIL；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）；正文词数 −22（17,367 → 17,345）。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步。Zenodo v1.7.7 维持暂缓。
+
+## I39b — 全稿防御性写作清扫：40 项执行（anti-defensive-writing-en 四部曲审计合并执行轮，2026-12-02）
+
+- **触发与依据**：四份只读审计报告（submission_package/00_HP_defensive_audit_{methods,results,discussion,conclusions,intro_study}_2026-12-02.md）的全部 40 项发现，经用户裁决一次执行。方法：区分「可删防御」（D1 自贬先行 / D2 无人问津的自我限定 / D3 状态重复 / D4 叙事自伤）与「必须保留的注册诚实」——保留清单共 53 项逐一核实未触碰。
+- **实测**：17,345 → **17,133（−212 词）**。分节：§3 −131（14 项）、§4 −41（10 项）、§5 −33（8 项）、§6 −11（3 项）+ 跨节 −18（§5.5 末句删）、§1–§2 −12（4 项）。
+- **§3 高价值项**：A1 分区合法性自贬半句删（三组证据承载）；A2 "not a validated convergence test" 删（MCMC 交叉验证句本就是该验证，改收尾）；A3 twin-gate 主语重构（"The pre-registered gate proved its function in practice"——披露完整性分毫未损）；B4 "balanced factorial" 整句删（无人在意的标准）；C8 判级状态 §3.1→§3.3 指针化；D12 **内部矛盾解除**（§3.7 "not a primary scientific endpoint" 删，与 §4.6 "the primary reported outcome" 对齐）；D13 C2 三连自贬（"bookkeeping" 等）收敛为一句；D14 低维参数化改优势框架（"what makes the audit exhaustive"）。
+- **§4 高价值项**：A1 E1–n₁ 0.760 PASS 理由改正面机制（Wilson CI 与容差带相交）；A3 "uninformative" → "assigned all 33 units to C2"（设计成功而非编码失败）；B1 §4.3 三连否认自我起诉块压缩 −25 词（Table 5 末行承载范围声明）；B2 元话语阅读指令改因果链；B4 E0 独立验收预答句删（§3.3 方差匹配臂检查完整承载该信息）。
+- **§5 高价值项**：A2 "remains unresolved" → "is narrowed to four candidate explanations (§5.2)"（与下文自洽且更准确）；B1 描述性排序第三次铺设 → "(§4.3)" 指针；B2 每任务功效第三次陈述 → 保留新增环（九事件信息量）+ §4.4 指针；C1 节题 "(conditional)" 删；D1/D2 词汇级（bound / closes it）。
+- **§6 + 等价边际簇收口**：A1 结论 4 头条 "a procedure, not a guaranteed transfer" → "**a re-testable procedure**"（姿态翻转，正文边界句保留）；B3 结论 3 等价边际声明 → "(§3.6, §5.4)" 指针——**全文簇从 9 处收敛至 canonical 集合（摘要、§3.6 注册规则、§4.6 反向守卫、§5.1/§6 指针、§5.4 Discussion canonical、§5.5 未来工作合法提及）**；C1 结论 2 与 §5.2 守卫句近重复压缩 + "should not be read as" → "does not exclude"（与 §4.2 词族对齐）；D1 §5.5 末句删（与结论 4 复用边界句 80% 重合，结论段自足优先）。
+- **§1–§2**：F1 "scope restriction" 标签撤除（设计定义保留 + §5.4 指针）；F2 等价边际引言实例删（benefit 术语定义保留）；F3 "at this stage" 过程标记 → "from the pilot model"；F4 斜体辩护腔 → 事实陈述。
+- **执行纪律**：全部 60 数值结论与 53 项保留清单未触碰；§4.5 的 B8x 三条 qualification 未动（刚经 I37/I39 重写）；§4.2 双刃证据句与三个替代解释排除检查保留（资产非防御）。残留检查：唯一 "bookkeeping" 命中为 §3.5 聚类标注正当用法。
+- **不变性**：结构探针 38/38 + 语法探针 28/28 全 PASS；图 4 表 5、公式 (1)–(4)、摘要 281 词、关键词 8 不变。
+- **docx 重建**：manuscript_HP.docx + Supporting_Information_HP.docx（全检查 PASS）；影响 99_full_draft_serra.md（备份 .bak_adw）。
+- **发布**：SHA256SUMS.txt 重生成；GitHub Contents API 同步。Zenodo v1.7.7 维持暂缓。
