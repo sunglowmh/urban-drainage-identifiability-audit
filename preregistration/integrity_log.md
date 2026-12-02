@@ -302,4 +302,4 @@
 - **B4 全池判级（用户裁定本轮不做）**：27 个未选事件 × 114 运行（90 LHS+24 验证）= 3,078 次 SWMM，实测吞吐 ~1.4 次/分 ≈ 37 h CPU；经询问用户裁定登记为未来工作，落为 §5.5 第七条扩展句（"Seven extensions"）。
 - **不变性**：摘要 267 词（≤300）、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、脚注 0、Running title 35 字符、S1–S11 主文引用对齐；SI 参考列表 9→10 条（新增 ter Braak & Vrugt 2008，doi.org/Crossref CSL-JSON 核验：Stat Comput 18:435-446, DOI 10.1007/s11222-008-9104-9）；回归探针 6+16 项 PASS。
 - **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md、manuscript_HP.docx、Supporting_Information_HP.docx（重建）；新脚本 p5_b1_mcmc_check.py、p5_b7_twin_altseed.py；输出 output/p2/mcmc_check/、output/p2/twin_altseed/（归档副本至 gate10/）；preregistration/SHA256SUMS.txt（新建，发布前重生成）。
-- **发布**：GitHub 同步 + Zenodo v1.7.6（本条登记后执行，DOI 回填待发布）。
+- **发布**：GitHub 同步（Contents API commits 0d3b604…b657ca0；git push 持续 502）+ **Zenodo v1.7.6 已发布（2026-12-01）：DOI 10.5281/zenodo.24734422**（concept 10.5281/zenodo.24162001），文件 ems_archive_v1.7.6.zip（16,207,536 B，MD5 bf9e0a31595babb03fed7dab9245eefa 与本地一致，542 条目 = v1.7.5 的 533 + 2 脚本 + 6 结果文件 + SHA256SUMS.txt；v1.7.5 旧文件已从新版删除），元数据 version=1.7.6、publication_date=2026-12-01、changelog 前置。
