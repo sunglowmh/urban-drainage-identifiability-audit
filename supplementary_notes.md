@@ -73,7 +73,7 @@ score, the lengthscale is selected from a fixed five-point candidate grid by
 leave-one-out predictive error, and the noise variance is set to that error's mean
 square. The 90-point Latin hypercube design is archived in full as the run manifest,
 so the emulator input set is exactly reproducible without re-sampling; prediction
-sampling, event bootstrap (B = 10 000), and the Monte-Carlo error propagation of §3.6
+sampling, event bootstrap (B = 10,000), and the Monte-Carlo error propagation of §3.6
 each draw from a fixed seed recorded in the archived scripts. The bootstrap-based
 point estimate carries a Monte-Carlo sampling error of 8.5 × 10⁻⁵ m (§4.4), which
 bounds the reproducibility of the reported interval under seed changes.
@@ -638,7 +638,7 @@ alternative seeds against 0.93 registered): every disagreeing case lies within 0
 of the frozen cut (R_j 0.365–0.464 against the 0.5 threshold), consistent with the
 anti-conservative MARGINAL status already registered for this cell (§3.3) and
 reinforcing the reading of grading labels as discretizations of a continuous
-statistic whose near-threshold behaviour is sample- and seed-sensitive. Full
+statistic whose near-threshold behavior is sample- and seed-sensitive. Full
 per-case outputs (R_j, posterior mean and sd, coverage, and grading labels for all
 102 inversions) are archived (`p5_b7_twin_altseed.py`;
 `output/p2/gate10/twin_altseed_results.csv`, `twin_altseed_summary.json`).
