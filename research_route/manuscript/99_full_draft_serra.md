@@ -123,13 +123,13 @@ means out-of-sample skill on held-out storm events.
 
 The observations derive from the Blue Heart monitoring program (Sweetapple et al. 2026), a cooperating sewer observatory on the south coast of England (Eastbourne–Pevensey area; all spatial data in British National Grid, EPSG:27700). The telemetry index lists 497 sensors (398 sewer-level, Southern Water; 58 fluvial; 15 rain gauges; 15 highway gullies; 11 groundwater boreholes), with quality flags used in the observation screening (§2.2). Throughout, *water level* is the generic quantity of interest; *depth* denotes the observed water depth above the sensor datum, *stage* the modeled water surface at the same node, and the generic term is used where the distinction is immaterial.
 
-The hydraulic model was built from the utility's GIS network export; the pilot subnetwork used throughout this study retains 2,274 circular conduits, 2,238 junctions, 15 real outfalls, 82 free pseudo-outfalls, 16 virtual confluence nodes, and 2,018 subcatchments totaling 4.50 km² (full asset inventory: Supplementary Note S2). Non-conduit assets (weirs, pumps, orifices, and river reaches) are excluded from the pilot model, and conduit lengths are computed from map geometry. Runoff is generated per subcatchment, with area-weighted Horton infiltration parameters, imperviousness aggregated from runoff coefficients, and slopes derived from an elevation surface (clipped to 0.5–10%); rainfall forcing is the 15-gauge areal-mean series at 15-min resolution. Routing uses the dynamic-wave solver with a 30-s step. The anchor event (§2.3) is simulated over a 38-h window that includes warm-up and recession buffer; on this run the flow-routing continuity error is 0.25% and the surface-runoff continuity error is −0.07%.
+The hydraulic model was built from the utility's GIS network export; the pilot subnetwork used throughout this study retains 2,274 circular conduits, 2,238 junctions, 15 real outfalls, 82 free pseudo-outfalls, 16 virtual confluence nodes, and 2,018 subcatchments totaling 4.50 km² (full asset inventory: Supplementary Note S2). Non-conduit assets (weirs, pumps, orifices, and river reaches) are excluded from the pilot model, and conduit lengths are computed from map geometry. Runoff is generated per subcatchment, with area-weighted Horton infiltration parameters, imperviousness aggregated from runoff coefficients, and slopes derived from an elevation surface (clipped to 0.5–10%); rainfall forcing is the 15-gauge areal-mean series at 15-min resolution. Routing uses the dynamic-wave solver with a 30-s step. Roughness is parameterized in three
+spatial zones (§3.1), so the calibration vector is θ = (n₁, n₂, n₃) with one Manning
+coefficient per zone. The anchor event (§2.3) is simulated over a 38-h window that includes warm-up and recession buffer; on this run the flow-routing continuity error is 0.25% and the surface-runoff continuity error is −0.07%.
 
-Roughness is parameterized in three spatial zones (§3.1), so the calibration vector is θ = (n₁, n₂, n₃) with one Manning coefficient per zone.
+Thirty sewer-level stations were selected as candidate stations from the 102 active stations inside the pilot area, ranked primarily by quality-valid rate (flag-1 cells over total cells; selected range 0.991–1.000) and secondarily by record volume.
 
-Thirty sewer-level stations were selected as candidate observation sites from the 102 active stations inside the pilot area, ranked primarily by quality-valid rate (flag-1 cells over total cells; selected range 0.991–1.000) and secondarily by record volume. 
-
-Several processes are deliberately omitted; for each, we state the responses it can plausibly affect: (i) 13 pumping stations: wet-well storage is absorbed by free pseudo-outfalls, so drainage capacity at pumped sites is overestimated and pumped retention dynamics are absent; (ii) dry-weather flow: base levels in the foul system, and therefore low-flow water levels, are not represented; (iii) rainfall-derived infiltration into the sewer system: the groundwater-driven portion of the storm response is absent; (iv) in-line weirs, orifices, and river reaches: flow control and backwater effects at these assets are not simulated; and (v) sensor datum offsets: the physical zero of the observed depth series is not aligned to the model datum at the build stage, and their treatment is part of the observation screening. These choices are held fixed across all experiments in this paper; coordinate-reference-system verification, GIS repairs, and processing logs are provided in the archived repository. Fig. 1 maps the network, the 30 candidate stations, the station clusters used in the site holdout design (§3.5), and the boundary station.
+Several processes are deliberately omitted; for each, we state the model responses it can plausibly affect: (i) 13 pumping stations: wet-well storage is absorbed by free pseudo-outfalls, so drainage capacity at pumped sites is overestimated and pumped retention dynamics are absent; (ii) dry-weather flow: base levels in the foul system, and therefore low-flow water levels, are not represented; (iii) rainfall-derived infiltration into the sewer system: the groundwater-driven portion of the storm response is absent; (iv) in-line weirs, orifices, and river reaches: flow control and backwater effects at these assets are not simulated; and (v) sensor datum offsets: the physical zero of the observed depth series is not aligned to the model datum at the build stage, and their treatment is part of the observation screening. These choices are held fixed across all experiments in this paper; coordinate-reference-system verification, GIS repairs, and processing logs are provided in the archived repository. Fig. 1 maps the network, the 30 candidate stations, the station clusters used in the site holdout design (§3.5), and the boundary station.
 
 ![figures/figure1_study_area_network.png](figures/figure1_study_area_network.png){width="6.3in"}
 
@@ -138,7 +138,7 @@ Several processes are deliberately omitted; for each, we state the responses it 
 
 ### 2.2 Observation data and quality control
 
-The analysis uses pressure-transducer water-level records from the 30 candidate stations of §2.1, aggregated to a common 15-minute time base aligned with the model routing step and the areal rainfall series; sewer records span June 2022 to May 2026 (rainfall telemetry from February 2024). All series enter the likelihood as within-event windows only; no data outside the event windows of §2.3 is used.
+The analysis uses pressure-transducer water-level records from the 30 candidate stations of §2.1, aggregated to a common 15-minute time base aligned with the model routing step and the areal rainfall series; sewer records span June 2022 to May 2026 (rainfall telemetry from February 2024). All series enter the likelihood as within-event windows only; no data outside the event windows of §2.3 are used.
 
 Stations enter an
 event's likelihood only if they pass two pre-specified screening rules applied
@@ -147,9 +147,8 @@ stations excluded from every event: station 14 (offset −4.89 m, RMSE 2.09 m,
 indicating a structural datum mismatch), station 17 (insufficient observations),
 and station 20 (offset +0.60 m, RMSE 0.67 m). Station 20 lies closest to the screening boundary; re-inclusion audits are reported in Supplementary Note S4.
 Beyond these fixed exclusions, per-event availability is 27–29 stations (Supplementary Note S3, Table S2). One event departs from this range: ev05 retains only 17 stations,
-with 13 additional in-event exclusions for insufficient observations. ev05
-results therefore arise from a low-coverage event; the 27–29-station range applies to the other
-ten events. At the anchor event the 27 valid stations contribute 2,729 valid
+with 13 additional in-event exclusions for insufficient observations, so ev05
+results arise from a low-coverage event. At the anchor event the 27 valid stations contribute 2,729 valid
 observation cells, with a median lag-1 residual autocorrelation of 0.61 (used
 for the φ calibration of §3.2). One boundary station (TV60998101) has zero
 QC-valid cells, which makes the single-station leave-one-cluster-out arm
@@ -170,8 +169,8 @@ All reported analyses use the same per-event QC-valid station sets: event gradin
 
 ### 2.3 Event library and event inclusion
 
-Rainfall events are segmented from the 15-gauge areal
-mean series (February 2024 – May 2026) using rules fixed before any analysis:
+Rainfall events are segmented from the 15-gauge areal-mean
+series (February 2024 – May 2026) using rules fixed before any analysis:
 wet periods are defined by areal rainfall ≥ 2.0 mm, and consecutive periods are merged when the intervening dry gap does not exceed 6 hours, yielding 133 candidate events. Two successive restrictions define the analysis pool: a depth threshold of ≥ 5 mm, giving 82 events; and availability within the common
 window (30 June 2025 – 30 April 2026) in which all five telemetry types are
 simultaneously covered, giving 38 events. This coverage requirement is an inclusion condition for the pool, not part of the likelihood (Table 1).
