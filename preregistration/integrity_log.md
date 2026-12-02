@@ -341,3 +341,15 @@
 - **不变性**：语法探针 28/28 PASS（p5_g10_probe.py 新增）+ 结构探针 38/38 PASS（p5_sc_probe.py）；摘要 281 词（≤300）、关键词 8、图 4 表 5、展示公式 (1)–(4)、字体/行号/边框构建检查全 PASS。
 - **docx 重建**：manuscript_HP.docx + Supporting_Information_HP.docx；影响 99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_g10）。
 - **发布**：GitHub Contents API 同步；SHA256SUMS.txt 重生成；Zenodo v1.7.7 待用户宣布本轮完成后统一发布——至此第二轮编辑审查全部条目（2 CRITICAL + S-C1~C7 结构项 + Top-10 语法）已执行完毕。
+
+## I39 — 瘦身方案 R4 执行：L1 档（T0 句级凝练 + T1 SI 转移）（2026-12-02）
+
+- **触发**：用户判定 manuscript_HP 17,800+ 词超标；方案 00_slimming_plan_r4.md（未执行状态经用户裁决 L1 = T0+T1）。
+- **基线与实测**：17,723（section-sum 口径，与方案一致）→ **17,367（−356，实现率 29%，符合 R3 折扣预期区间下沿）**。分节：§3.5 −55、§4.4 −87、§4.5 −82、§5.3 −36、§6 −35、§3.8 −33、§3.2 −11、§3.3 −11、§4.2 −6。
+- **T0 已执行（−271）**：T0-1 §4.5 判别段（三 qualifications 合并为 First/Second/Third 句式、"Two refinements" 段并入 sign-flip 句尾、fresh 复述压括注）；T0-2 §6 结论 1 三元组复述压为带锚数字一句（32/33、14/33、E2 不变）+ §4.5 指针；T0-3 §3.8 placebo 解释句删（§4.5 承载）、fresh-grid 句合并、"inference-layer recomputation" 半句删、S10.10 指针合并；T0-4 §4.4 设计属性前向句去重复（5-of-30 细节留 Positive-control 段）、方差分解段压至 ~135 词；T0-5 Box 1(v) "reuses the existing calibration machinery" 重复句删（(i) 与收尾句各保留一次）；T0-6 §4.2 per-parameter 中位数并入主句括注、n₃ LOEO 重复数字（24.3% vs 86.8% 第二次出现）删（首次出现保留）；T0-7 §5.3 第一建议成本双述压为 "(Box 1(i))" 指针、"For practice" 段 §6 复述压为 "(§6)" 指针。
+- **T1 已执行（−85）**：T1-1 §3.2 锚定规则括注删（S2 开头段已完整承载，指针扩为 "grid values and anchoring rule"）；T1-3 §3.3 计数句内重复删（"Three counts recur" 与前句 7/68/204 重复；270/294 并入前句）；T1-4 §3.5 两处：E2 b_i 再边缘化括注删（S8 承载）、**收尾段整段压为一句**（原 ~80 词近逐字复述 S2 开头段；8.5×10⁻⁵ 数字由 §4.4 与 S2 各承载一次）；T1-5 MDE 推导步进移 S10.4 新增块（SE = 1.04×10⁻⁴ m、(1.96+0.84)×SE≈0.29 mm；主文保留公式与 0.29 mm 结论，指针改指 S10.4——方案原指 S3 系笔误，S3 为事件筛选注，已纠正）；T1-6 §4.4 逐结构 LOEO 细节（正改善计数 3/11、1/11、1/11、最大值、最差值）移 S10.6 新增块，主文保留三中位数（−0.2/−0.5/−2.1%）+ 指针；§4.4 CRPS 量纲复述句（0.054–0.104 m 与 §3.5 重复）删。
+- **T1-2 未执行（superseded）**：E2 Sherman–Morrison / AR(1) 三对角代数在 G10 拆句后主文仅剩单句陈述（非推导），S2 无对应内容，移入需新写未验证数学——按零新增风险原则保留主文单句。
+- **执行中发现并修正**：①MDE 指针初写误指 S3，改为 S10.4 并落地推导块；②S10.4 新块初稿含 "order of magnitude below the 5% criterion" 与 §4.4 重复，按 state-once 删；③SI 新块初稿含 "+1.7% (ev08, E2)" 与 §4.4 Positive-control 段重复（该数字为阈值论证承重句，主文保留），SI 删。
+- **不变性**：60 数值结论逐字保留（转移项在 SI 落地为逐字拷贝）；结构探针 38/38 + 语法探针 28/28 全 PASS；图 4 表 5、公式 (1)–(4)、摘要 281 词、关键词 8 不变；§3.8 "the same profiling rule" 指涉经 S2 指针仍成立。
+- **docx 重建**：manuscript_HP.docx（4 展示公式、4 图、全检查 PASS）+ Supporting_Information_HP.docx（全检查 PASS）；影响 99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_i39）。
+- **发布**：GitHub Contents API 同步；SHA256SUMS.txt 重生成；Zenodo v1.7.7 维持暂缓。**后续校准**：L1 实得 −356 距 16,500 目标尚差 ~870；若需继续，进入 L2（T2-C/D/F，预估再 −410，需逐项裁决）。
