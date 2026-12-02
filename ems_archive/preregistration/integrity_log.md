@@ -447,3 +447,14 @@
 - **探针**：双探针 66/66 PASS（摘要 G2 锚点未触碰）。
 - **词数**：主稿摘要 −4 词（contingent on the error model → error-model conditional）；section-sum 16,336 → 16,332。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步（主稿/SI 主 docx/SI docx/cover letter md+docx/GA md+docx/novelty md+docx/integrity_log/SHA256SUMS）；Zenodo v1.7.7 维持暂缓。
+
+## I47 — C 级四项执行轮（2026-12-02）
+
+- **C1 首尾呼应**：§6 结论 4 在 "the combination the Introduction found missing." 后新增限定性声明 "To our knowledge, it is the first pre-registered audit to treat the observation error structure itself as the object of study in a real urban drainage network."（与 novelty statement 的 first 宣称呼应；限定语 "To our knowledge" 在位；§1 的差异化叙述——Del Giudice 2013/2015 未接判级/holdout 轴、Cedillo 2024 为 river reach——构成该宣称的正文防御）。
+- **C2 功效条件补全**：摘要与 cover letter 的 "detectability confined to improvements above 0.29 mm" 均补 "at 80% power"（对齐 §4.4 post hoc pooled-mean boundary 的完整口径 "could have detected pooled mean improvements above 0.29 mm at 80% power"）；摘要 280 → 282 词（限 300 内）。
+- **C3 GLUE 经典引文回填**：§1 谱系句 "from Bayesian total error analysis (Kuczera and Parent 1998; …)" → "from generalized likelihood uncertainty estimation (Beven and Binley 1992) and Bayesian total error analysis (…)"（GLUE 全称规避缩写展开问题，"three decades" 谱系起点获得锚点）；参考文献按字母序新增 "Beven K, Binley A (1992) The future of distributed models: model calibration and uncertainty prediction. Hydrol Process 6:279-298. https://doi.org/10.1002/hyp.3360060305"（元数据经 doi.org CSL-JSON 核验：Hydrological Processes 6(3):279–298, 1992-07, Beven K + Binley A；标题转 sentence case、期刊缩写无点风格对齐现有条目）。引文-参考文献匹配核查 PASS。Beven 2006 / Beven et al. 2022 维持仅在 cover letter（期刊对话段），不回填。
+- **C4 Highlights 提交版**：生成 submission_package/Highlights_HP.docx（Heading 1 "Highlights" + 五条 List Bullet，仅含提交块，不含中文注释块），EMS 单独可编辑文件要求满足。
+- **词数**：section-sum 16,332 → 16,372（+40：first 句 +25、GLUE 句 +9、80% power +3；参考文献不计）。
+- **docx**：主稿+SI 重建 PASS（8 检查全 True，4 公式/4 图）；cover letter docx 重建（12 paras，80% power 句验证 PASS）。
+- **探针**：双探针 66/66 PASS。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
