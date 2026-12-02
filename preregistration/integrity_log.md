@@ -353,3 +353,10 @@
 - **不变性**：60 数值结论逐字保留（转移项在 SI 落地为逐字拷贝）；结构探针 38/38 + 语法探针 28/28 全 PASS；图 4 表 5、公式 (1)–(4)、摘要 281 词、关键词 8 不变；§3.8 "the same profiling rule" 指涉经 S2 指针仍成立。
 - **docx 重建**：manuscript_HP.docx（4 展示公式、4 图、全检查 PASS）+ Supporting_Information_HP.docx（全检查 PASS）；影响 99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_i39）。
 - **发布**：GitHub Contents API 同步；SHA256SUMS.txt 重生成；Zenodo v1.7.7 维持暂缓。**后续校准**：L1 实得 −356 距 16,500 目标尚差 ~870；若需继续，进入 L2（T2-C/D/F，预估再 −410，需逐项裁决）。
+
+## I39a — 用户质询两处微修（2026-12-02，I39 后追加）
+
+- **Fig. 3a 直接引用补齐**：正文此前仅直接引用 Fig. 3b（§4.2 sd-multiple 句）与整图指涉（§4.6 "fragile grading" units of Fig. 3），panel (a)（R_j 判级热图、红框标低于冻结阈值格）无直接引用。在 §4.2 cell-level 判级句 "27/33 cells pass … and 6/33 cells flip" 后补 "(Fig. 3a)"——该句正是 panel (a) 所绘内容。三个 panel 均有正文锚点。
+- **正文脚本名清除**：§4.4 方差分解段末 "Scripts and outputs: p4_c2a_crps_decomp.py, p3_ra7_w_floor.py (archived repository)" 删除——主文其余部分零脚本名（Data availability 声明已承载归档指向），与全文体例统一；脚本溯源移至 S11 新增 "Predictive variance decomposition provenance" 块（脚本名 + 输出文件 crps_decomposition_summary.json / w_floor_summary.json，沿用 S10.7/S10.8/S10.10 的 SI 体例）。
+- **不变性**：双探针 0 FAIL；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）；正文词数 −22（17,367 → 17,345）。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步。Zenodo v1.7.7 维持暂缓。
