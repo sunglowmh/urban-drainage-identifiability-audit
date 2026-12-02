@@ -399,3 +399,12 @@
 - **词数**：§2 2,040 → 2,030（whitespace 口径，净 −10）；全稿 section-sum 16,409 → 16,399。凝练幅度小的原因同 I40：§2 为数据/方法节，前轮（十项就绪度评级"准备就绪"）已高度压实，进一步删减将触碰注册诚实资产或技术精确性。
 - **探针**：双探针 66/66 PASS；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
+
+## I42 — §3 审计与润色（paper-polish 规范轮，2026-12-02）
+
+- **可重复性审计结论**：七个方法小节逐项核对（软件版本/参数值/阈值/种子/规则/SI 指针）全部在位——SWMM 5.2.4 + PySWMM 2.2.0、分区规则、先验区间、GP 设计与超参指针（S2）、网格细化/收缩停机规则、Wilson 验收规则与种子扩展、Eq (1)–(4)、bootstrap seed 20261111、LOCO 偏移先验传播、五臂种子（S10.10）等；评级"准备就绪"，无需增补。
+- **语言层修改五组（全部保义去重/合并）**：①§3.7 开头硬性重复——"aggregates the three evidence axes into a single label per analysis unit" 连续两句重复（编辑合并残留），删第二处；②§3.1 末段辅助判据括号 "(with its registered auxiliary transform, I_j = −½ ln(1 − R_j))" 删（该变换已在 Eq (1) 段完整给出，state-once）；③§3.4 遥测审计数字 "(off-grid timestamps; 782 duplicated bins)" 删（§2.2 已完整陈述，此处留 §2.2 指针即可）；④§3.6 drift 段两句合并（消除连续 "The drift statistic" 句首与重复 §3.7 指针）；⑤§3.6 标签回声 "Parameter-effect conventions. Parameter-effect reporting…" → "Reporting…"，同段第二 because → since（双 because 句解重）。
+- **未触碰**：全部注册诚实资产（§3.3 认识论状态句、§3.6 无等价边际声明、§3.8 review-added 披露、profile-based quasi-posterior 声明）、I39b 清扫成果（A1/A2/A3/B4/C8/C9/D12–D14）、全部数值与规则表述。
+- **词数**：§3 4,419 → 4,387（whitespace 口径，净 −32）；全稿 section-sum 16,399 → 16,367。
+- **探针**：双探针 66/66 PASS；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
