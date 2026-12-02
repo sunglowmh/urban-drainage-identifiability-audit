@@ -474,3 +474,11 @@
 - **交付 1（图片文件）**：submission_package/GraphicalAbstract_image_HP.pdf —— 由 fig_graphical_abstract.py 重新生成（程序化 matplotlib 渲染，符合 EMS 无生成式 AI 图政策；所有数字为注册稿件值：68.3%/9.2%/0.9%、6/33 flips、0/33 holdout、30 gauges/11 events，与 I43 一致性核查口径一致）。单页矢量 PDF，737.28×295.2 pt = 26×10.4 cm（EMS 最小 5×13 cm 的 2 倍设计尺寸），300 dpi PNG 同步再生（3072×1230 px ≥ 1328×531 最低要求）；PDF 内文本层为图内标签本身（pdf.fonttype 42 矢量文字，图外无任何文字）。PNG 视觉核查：三面板完整、无遮挡/截断、数字清晰。
 - **交付 2（文字说明文件）**：submission_package/GraphicalAbstract_text_HP.docx —— 纯文字版（标题 + 作者块 + "Text description of the graphical abstract" 标注句 + 说明段；inline shapes = 0，即不含图片）；源文件 graphicalabstract_text_HP.md 新建，build_aux_docx.py 的 DOCS 增加该对（md→docx 构建链覆盖）。原组合版 graphicalabstract_HP.docx 保留（重嵌再生后的 PNG）。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7（I48）不变——GA 拆分属投稿包组织，不触发归档包重发。
+
+## I50 — GA 图片文件按期刊 TOC 要求调整（2026-12-02）
+
+- **要求**：期刊目录页（TOC）用的 Graphical Abstract 图片文件应以 "Graphical Abstract" 为题，且页面除图形自身外无其他文字。
+- **实现**：新增 build_ga_pdf.py（投稿包构建链新成员）——图形本体不动（figures/graphical_abstract.pdf 矢量原样），matplotlib 生成纯标题条（矢量 Arial 17pt bold、透明背景、高 0.62 in），pypdf 以 Transformation 合成为单页：标题居中于顶部 + 图形于下方，全文件保持矢量。
+- **产物**：submission_package/GraphicalAbstract_image_HP.pdf（覆写 I49 版）——单页，737.28×339.84 pt = 26.0×11.99 cm；文本层核查 PASS（含 "Graphical Abstract" 与图内标签，不含作者/单位/说明段）；submission_package/GraphicalAbstract_image_HP.png（pdftoppm 200 dpi 光栅孪生，视觉核查：标题与图形无遮挡、三面板完整）。
+- **不变**：GraphicalAbstract_text_HP.docx（文字说明文件）、graphicalabstract_HP.docx（组合版）、figures/ 下的原始 GA 图（稿件内嵌版）。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 不变（投稿包组织变更，不触发归档重发）。
