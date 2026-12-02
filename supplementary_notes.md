@@ -340,8 +340,11 @@ is strictly sequential: the first satisfied row determines the class; a C2 unit
 then receives exactly one sub-label, with grading non-unanimity (2a) taking
 precedence over drift (2b). Grading status refers to the full-station calibration
 posterior of each error structure against the twin-calibrated thresholds (§3.1);
-drift is the cross-structure posterior-mean range expressed in prior widths (§3.6);
+drift is the cross-structure posterior-mean range expressed in units of the largest
+posterior standard deviation across the three structures (§3.6);
 prediction improvement is the LOEO holdout median across structures (§3.5).
+(The prior-width fractions reported in the main text are the companion effect-size
+scale, not this decision variable; §3.6.)
 
 **Table S3.** C1–C4 decision rules per analysis unit (event *e* × parameter *j*).
 
@@ -377,7 +380,12 @@ reachable in general).
 This note documents post hoc, pre-submission robustness arms and the secondary
 verification metrics requested for complete reporting. S10.1–S10.6 are inference-layer
 recomputations on frozen archives (no new hydraulic simulations); S10.7 is a twin
-replication with a new simulation batch (half the anchor forcing). All scripts and
+replication with a new simulation batch (half the anchor forcing); S10.8 is a
+posterior-layer cross-validation (MCMC check and alternative-seed twin replication,
+no new hydraulic simulations); S10.9 assembles the per-unit grading statistics
+(R_j and I_j, companion to §4.2); S10.10 documents the magnitude-matched placebo,
+common-mode, and sign-flip arms for the datum-offset correction arm of §3.8
+(inference-layer recomputation, no new hydraulic simulations). All scripts and
 outputs are in the archived repository (`p5_pc1`–`p5_pc7`; `output/p2/gate10/`).
 
 ### S10.1 Positive control for the RQ2 detection pipeline
@@ -572,6 +580,186 @@ result summaries are in the archived repository (`p4_c2b_stage1_runs_low.py`,
 `c2b_low_stage2_summary.json`); the 121 raw SWMM series are retained in the
 project output tree (`output/p2/twin_low/`) under the frozen seeds.
 
+### S10.8 Posterior-layer cross-checks: MCMC validation and alternative-seed twin replication (companion to §3.1 and §3.3)
+
+**S10.8.1 MCMC cross-validation of the grid posterior (post hoc; no new hydraulic
+simulations).** The grid-based profile quasi-posterior of §3.1 was cross-validated
+with an independent MCMC sampler on three event–structure cases chosen to span the
+posterior shapes that enter the grading results: ev01/E1 (posterior mean piled at the
+upper prior bound), ev05/E0 (the low-coverage event; its ev05–n₂ grading cell lies
+just below the threshold), and ev08/E2 (the high-information event with
+cross-structure-consistent posteriors; E2–n₁ is a MARGINAL twin cell). The sampler is
+a differential-evolution Metropolis sampler in the DREAM family (ter Braak and Vrugt
+2008): ten chains, 20,000 generations, 6,000-generation burn-in with per-chain
+step-scale adaptation, thinning 5 (28,000 retained draws per case), all chain
+proposals evaluated in one batched likelihood call per generation. The target density
+is exactly the registered one: exp(profile log-likelihood) on the prior box
+[0.009, 0.022]³, with s² (and, for E2, τ) profiled on the registered grids; the s²
+grid anchor is held fixed at the final grid-refinement level's anchor so that the
+MCMC target coincides with the target that produced the reported posteriors. As a
+reproduction check, recomputing the registered grid posterior inside the same script
+reproduced the archived R_j values exactly (max |ΔR_j| = 0.0000) and posterior means
+to ≤ 2.7 × 10⁻⁷ before any MCMC was run.
+
+Across all nine (case × parameter) comparisons: posterior means agree within 0.18
+posterior standard deviations; R_j agrees within 0.045 (maximum difference at the
+boundary-piled ev01/E1 n₁ cell, 0.830 grid versus 0.785 MCMC); split-R-hat ≤ 1.003
+and effective sample sizes 3,400–6,600 per parameter (of 28,000 kept draws). All nine
+grading labels are identical between the grid and MCMC evaluations, including the two
+threshold-proximate cells (ev05–n₂ under E0: grid R_j = 0.441, MCMC 0.459, both below
+the 0.5 threshold; ev01–n₁ under E1: 0.830/0.785, both above). Central 95% interval
+bounds agree within 1.9% of the prior width in eight of nine comparisons; the
+exception is the upper bound of the boundary-piled ev01/E1 n₁ posterior (6.4% of the
+prior width, ≈ 0.5 posterior sd), consistent with grid-resolution limits against a
+hard prior boundary — a tail-level difference that leaves every reported grading
+label and posterior moment unchanged. The pre-declared numeric agreement rules
+(posterior mean within max(3 × MCSE, 0.5% of prior width); R_j within 0.05; interval
+bounds within 1% of prior width) are met in full by the concentrated ev08/E2 case;
+for the two diffuse or boundary-piled cases the mean and interval rules are exceeded
+only because their absolute prior-width floors are tighter than the posterior
+resolution of those cases (disagreements of 0.05–0.18 posterior sd), so the
+sd-scaled agreement quantities above are reported rather than a binary verdict.
+Scripts, per-case result files, and the retained chain draws:
+`p5_b1_mcmc_check.py`; `output/p2/mcmc_check/` (summaries archived under
+`output/p2/gate10/mcmc_check_*.json`).
+
+**S10.8.2 Alternative-seed twin replication (companion to §3.3; no new hydraulic
+simulations).** The full registered twin grading pipeline of §3.3 (same 90-run
+emulator design, injection levels, 24-point validation W map, frozen thresholds) was
+re-run with two innovation-draw seeds outside the registered set {0, …, 9} (seeds 10
+and 11; random streams disjoint from the registered ones); the truth simulations and
+the W map are reused, so no new SWMM simulations were required. The 102 inversions
+(34 cases × 3 structures) reproduce the registered diagonal grading rates for E0 and
+E1 within 0.05 (E0: 1.00/1.00/1.00 against 0.95/1.00/1.00 registered; E1:
+0.90/0.90/1.00 against 0.95/0.90/1.00) and the diagonal coverage pattern at these
+smaller per-cell samples (n = 10–14; E0 0.90–1.00, E1 0.80–0.90, E2 0.71–1.00). The
+one visible difference is the E2–n₁ diagonal grading rate (0.57 under the
+alternative seeds against 0.93 registered): every disagreeing case lies within 0.14
+of the frozen cut (R_j 0.365–0.464 against the 0.5 threshold), consistent with the
+anti-conservative MARGINAL status already registered for this cell (§3.3) and
+reinforcing the reading of grading labels as discretizations of a continuous
+statistic whose near-threshold behaviour is sample- and seed-sensitive. Full
+per-case outputs (R_j, posterior mean and sd, coverage, and grading labels for all
+102 inversions) are archived (`p5_b7_twin_altseed.py`;
+`output/p2/gate10/twin_altseed_results.csv`, `twin_altseed_summary.json`).
+
+### S10.9 Grading statistics per analysis unit: R_j and I_j (companion to §4.2)
+
+§3.1 defines the grading statistic R_j and reports the information measure I_j as a
+complementary scale. Table S5 lists both quantities for every real-data analysis unit
+(11 events × 3 parameters, anchor event included) under each error structure, so the
+"reported alongside" commitment of §3.1 is discharged in one place. I_j is the
+registered monotone transform of R_j, I_j = −½ ln(1 − R_j) (Eq. 1); values are
+computed from the archived per-cell R_j (`xev_raw_v2.json`,
+`matrixA_stats_v2.json`) and were verified against the stored per-cell information
+values. Negative R_j (posterior variance exceeding the prior variance) occurs only
+in n₁ cells of the low-information events and corresponds to negative I_j.
+
+**Table S5.** Per-unit grading statistics: R_j / I_j (nats) per event × parameter ×
+error structure. The grading threshold is R_j ≥ 0.5 (equivalently I_j ≥ 0.347 nats);
+the auxiliary pre-registered criterion I_j ≥ 0.1 nats never binds independently
+(§3.1). Bold-free presentation; boundary case ev09–n1 under E0 (R_j = 0.500) is
+shown as computed.
+
+| Unit | E0: R_j / I_j | E1: R_j / I_j | E2: R_j / I_j |
+|---|---|---|---|
+| ev00–n1 | 0.995 / 2.66 | 0.779 / 0.76 | 0.905 / 1.18 |
+| ev00–n2 | 0.899 / 1.15 | 0.837 / 0.91 | 0.846 / 0.94 |
+| ev00–n3 | 0.949 / 1.49 | 0.922 / 1.27 | 0.949 / 1.49 |
+| ev01–n1 | -0.519 / -0.21 | 0.830 / 0.89 | 0.966 / 1.69 |
+| ev01–n2 | 0.879 / 1.06 | 0.996 / 2.74 | 0.998 / 3.24 |
+| ev01–n3 | 0.870 / 1.02 | 0.971 / 1.77 | 0.997 / 2.85 |
+| ev02–n1 | -0.346 / -0.15 | -0.447 / -0.18 | 0.938 / 1.39 |
+| ev02–n2 | 0.671 / 0.56 | 0.748 / 0.69 | 0.881 / 1.06 |
+| ev02–n3 | 0.946 / 1.46 | 0.756 / 0.71 | 0.988 / 2.22 |
+| ev03–n1 | -0.129 / -0.06 | 0.787 / 0.77 | 0.952 / 1.52 |
+| ev03–n2 | 0.818 / 0.85 | 0.998 / 3.19 | 0.969 / 1.74 |
+| ev03–n3 | 0.858 / 0.98 | 0.685 / 0.58 | 0.970 / 1.76 |
+| ev04–n1 | 0.165 / 0.09 | 0.884 / 1.08 | 0.939 / 1.40 |
+| ev04–n2 | 0.849 / 0.95 | 0.998 / 3.24 | 0.998 / 3.13 |
+| ev04–n3 | 0.969 / 1.74 | 0.991 / 2.36 | 0.997 / 2.97 |
+| ev05–n1 | 0.690 / 0.59 | 0.813 / 0.84 | 0.988 / 2.23 |
+| ev05–n2 | 0.441 / 0.29 | 0.713 / 0.62 | 0.964 / 1.66 |
+| ev05–n3 | 0.984 / 2.07 | 0.996 / 2.77 | 0.998 / 3.18 |
+| ev06–n1 | -0.253 / -0.11 | 0.828 / 0.88 | 0.942 / 1.42 |
+| ev06–n2 | 0.754 / 0.70 | 0.988 / 2.21 | 0.999 / 3.28 |
+| ev06–n3 | 0.944 / 1.44 | 0.836 / 0.90 | 0.997 / 2.96 |
+| ev07–n1 | 0.821 / 0.86 | 0.834 / 0.90 | 0.933 / 1.35 |
+| ev07–n2 | 0.880 / 1.06 | 0.998 / 3.10 | 0.999 / 3.60 |
+| ev07–n3 | 0.903 / 1.17 | 0.967 / 1.70 | 0.999 / 3.51 |
+| ev08–n1 | 0.987 / 2.18 | 0.965 / 1.68 | 0.996 / 2.78 |
+| ev08–n2 | 0.920 / 1.26 | 0.935 / 1.36 | 0.984 / 2.07 |
+| ev08–n3 | 0.998 / 3.06 | 0.998 / 3.24 | 1.000 / 4.27 |
+| ev09–n1 | 0.500 / 0.35 | 0.898 / 1.14 | 0.860 / 0.98 |
+| ev09–n2 | 0.874 / 1.03 | 0.996 / 2.79 | 0.975 / 1.85 |
+| ev09–n3 | 0.975 / 1.85 | 0.751 / 0.70 | 0.940 / 1.41 |
+| ev10–n1 | 0.697 / 0.60 | 0.961 / 1.63 | 0.914 / 1.23 |
+| ev10–n2 | 0.823 / 0.87 | 0.996 / 2.73 | 0.686 / 0.58 |
+| ev10–n3 | 0.983 / 2.05 | 0.983 / 2.03 | 0.990 / 2.32 |
+
+### S10.10 Datum-offset correction arm: placebo and discrimination arms (companion to §3.8 and §4.5)
+
+The datum-offset correction arm of §3.8 is post hoc, so its interpretation is
+supported by a chain of placebo and discrimination arms, all inference-layer
+recomputations with zero new hydraulic simulations. All scripts and outputs are
+archived (`p5_b8*.py`; `ems_archive/output/p2/gate10/datum_*.csv|json`).
+
+**Grid-resolution check.** The correction arm was first evaluated on the archived
+final grids of the original (uncorrected) arm. Because those grids were adapted to
+the uncorrected posteriors — flat for E0 in the flip cells — they under-resolve the
+corrected posteriors and overstate the residual drift (53.9% of the prior width).
+Re-running the arm with freshly adapted grids under the registered pipeline
+(`invert_real`; 165 inversions) reproduces the original arm's R_j to archived
+precision (e.g. ev01–n₁ E0 R_j = −0.5185, 0.879, 0.8702 identical to the registered
+values) and lowers the corrected arm's median drift to 39.0% of the prior width;
+the fresh-grid value is used in §4.5 and Table 5. Under the fresh-grid correction
+all 33 units pass (seven grading-label changes relative to the original arm: the
+six flips plus ev02–n₁ under E1).
+
+**Magnitude-matched placebo (station-shuffled offsets).** The offsets are shuffled
+across stations within each event, preserving the marginal magnitude distribution
+exactly and breaking the station pairing; ten draws on the archived grids (seeds
+20261202 + ev_idx·100 + k) and three draws on fresh grids (seeds … + 50 + k). On
+the archived grids the six flip cells pass in 85% of the sixty flip-cell draws
+(per-cell pass fractions 0.6–1.0) and each draw changes five to seven grading
+labels; the per-structure median R_j moves like the true correction (E0 0.870 →
+0.979, E1 0.922 → 0.981, E2 0.970 → 0.978). The fresh-grid replication shows the
+same pattern (fifteen of eighteen flip-cell draws pass; five to nine label changes
+per draw). Because permuting the offsets preserves their mean, the placebo removes
+approximately the network-level common-mode component rather than the
+station-specific pairing: removing offsets of the right magnitude removes the
+flips almost regardless of station assignment.
+
+**Common-mode arm.** Subtracting the per-event median offset from every station
+(`O − median(d)`) removes only the common-mode component. On fresh grids the arm
+restores passes in 32 of 33 units — the single residual failure is ev05–n₂ under
+E0 (R_j = 0.48) — while the median drift falls only from 68.3% to 64.2% of the
+prior width. Comparison with the full correction (drift 39.0%) decomposes the
+effect: the flip removal is carried by the common-mode component, and most of the
+drift reduction by the station-specific components.
+
+**Sign-flip arm.** Adding the offsets with reversed sign (`O + d_i`) doubles the
+common-mode error. On fresh grids the median R_j falls for E0 (0.870 → 0.766) and
+E1 (0.922 → 0.875) and is essentially unchanged for E2 (0.970 → 0.971), whose
+explicit offset term b_i absorbs the injected shift. Failures appear in 14 of 33
+units (19 all-pass), including all six original flip cells (E0 R_j −0.33 to
++0.18) and eight additional units concentrated in E0/E1; no E2 cell fails. The
+grading response therefore tracks the sign and the common-mode content of the
+injected offsets as the absorption account predicts, and the one structure with an
+explicit offset mechanism is the one immune to the manipulation.
+
+**Interpretation and limitations.** (i) The operative quantity for the grading
+flips is the network-level common-mode offset component, not per-station pairing;
+the manuscript's mechanism statement is refined accordingly (§4.5, §6). (ii) The
+corrected arm raises R_j (E0 0.870 → 0.990 archived; consistent on fresh grids),
+so a variance-sharpening contribution to the magnitude of the R_j change cannot be
+excluded; the sign-flip response shows the effect is not a generic consequence of
+manipulating additive structure, since a manipulation of the same magnitudes with
+reversed sign lowers R_j. (iii) The placebo arms are limited (ten archived-grid
+and three fresh-grid draws); their consistency across grid types, together with
+the dedicated common-mode and sign-flip arms, is what supports the attribution.
+(iv) All arms inherit the post hoc status of §3.8 and are read as mechanistic
+sensitivity checks, not registered tests.
 
 ## Supplementary Note S11 — Control-arm tail percentiles and construction-sensitivity checks (companion to §4.3)
 
@@ -609,6 +797,8 @@ Hassan ZU, Su J, Wang D, Tang L, Hou Y, Huang W, Zhang J, Zhu Z (2026) Comparati
 Huang Z, Zhao T (2022) Predictive performance of ensemble hydroclimatic forecasts: verification metrics, diagnostic plots and forecast attributes. WIREs Water 9:e1580. https://doi.org/10.1002/wat2.1580
 
 Tanim AH, Smith-Lewis C, Downey AR, Imran J, Goharian E (2024) Bayes_Opt-SWMM: A Gaussian process-based Bayesian optimization tool for real-time flood modeling with SWMM. Environ Model Softw 179:106122. https://doi.org/10.1016/j.envsoft.2024.106122
+
+ter Braak CJF, Vrugt JA (2008) Differential Evolution Markov Chain with snooker updater and fewer chains. Stat Comput 18:435-446. https://doi.org/10.1007/s11222-008-9104-9
 
 Wu S, Tetzlaff D, Beven K, Soulsby C (2025) DREAM(LoAX): simultaneous calibration and diagnosis for tracer-aided ecohydrological models under the equifinality thesis. Water Resour Res 61:e2024WR038779. https://doi.org/10.1029/2024WR038779
 
