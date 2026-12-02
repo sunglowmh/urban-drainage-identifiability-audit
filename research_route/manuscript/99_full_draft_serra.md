@@ -238,7 +238,7 @@ $$R_j = 1 - \frac{\mathrm{Var}(\theta_j \mid y)}{\mathrm{Var}(\theta_j)}, \qquad
 
 where Var(θ_j) = Δ²/12 is the variance of the uniform prior. R_j is the fractional posterior variance reduction, and I_j is a Gaussian entropy-reduction measure in nats (half the log prior-to-posterior variance ratio); not a Kullback–Leibler divergence. Parameter *j* is graded practically identifiable for a given event if R_j ≥ 0.5; I_j is reported alongside as a complementary scale (relative contraction versus information in nats; per-unit values for all 33 real-data units: Supplementary Note S10.9, Table S5). The pre-registered protocol also stated an auxiliary criterion, I_j ≥ 0.1 nats; because I_j = −½ ln(1 − R_j) is a strictly monotone transform of R_j, this auxiliary criterion can never bind independently of the primary one (R_j ≥ 0.5 corresponds to I_j ≥ 0.347 nats); it is retained for registration fidelity and is not applied as a separate test. Grading is applied to every event-specific posterior and to the pooled posteriors of the leave-one-event-out design (§3.5); the resulting (event × parameter × error structure) triples are the units of the cross-model comparison.
 
-The grading threshold was fixed before any real-data analysis and frozen after the twin calibration of §3.3 (with its registered auxiliary transform, I_j = −½ ln(1 − R_j)), with pre-registered threshold-sensitivity checks (±0.1 on each threshold) accompanying the grading results; the epistemic status of the resulting labels is stated with the twin evidence (§3.3). Practical identifiability is thereby a property of the joint (data, monitoring design, assumed error structure) triple rather than of the parameter alone. Throughout, continuous quantities (R_j, I_j, posterior moments) and discrete pass/fail labels are kept distinct: magnitudes are read from the metrics, labels provide the fixed discretization for cross-model and cross-event comparison.
+The grading threshold was fixed before any real-data analysis and frozen after the twin calibration of §3.3, with pre-registered threshold-sensitivity checks (±0.1 on each threshold) accompanying the grading results; the epistemic status of the resulting labels is stated with the twin evidence (§3.3). Practical identifiability is thereby a property of the joint (data, monitoring design, assumed error structure) triple rather than of the parameter alone. Throughout, continuous quantities (R_j, I_j, posterior moments) and discrete pass/fail labels are kept distinct: magnitudes are read from the metrics, labels provide the fixed discretization for cross-model and cross-event comparison.
 
 ### 3.2 Error structures and the treatment of input error
 
@@ -277,7 +277,7 @@ The pre-registered gate proved its function in practice: it caught one emulator 
 
 ### 3.4 Forcing aggregation and rainfall-perturbation contrasts
 
-Because forcing error is excluded from the likelihood (§3.2), its influence is measured by two pre-registered contrasts. The telemetry audit of §2.2 (off-grid timestamps; 782 duplicated bins) motivates a re-aggregation of the areal rainfall. The corrected forcing averages, within each 15-min bin, the per-gauge bin sums over gauges with at least 60% bin coverage:
+Because forcing error is excluded from the likelihood (§3.2), its influence is measured by two pre-registered contrasts. The telemetry audit of §2.2 motivates a re-aggregation of the areal rainfall. The corrected forcing averages, within each 15-min bin, the per-gauge bin sums over gauges with at least 60% bin coverage:
 
 $$R_t^{\mathrm{corr}} = \frac{1}{|S_t|}\sum_{i \in S_t} \sum_{b \subseteq t} P_{ib}, \qquad S_t = \{i : \text{coverage}_i \geq 0.60\}, \tag{3}$$
 
@@ -328,11 +328,11 @@ All stochastic and discretization choices are fixed and archived across every ar
 
 ### 3.6 Effect sizes and uncertainty estimation
 
-*Parameter-effect conventions.* Parameter-effect reporting needs an explicit scale choice: posterior standard deviations can become very small under informative likelihoods, and posterior-sd multiples then grow mechanically as posteriors shrink, independent of any physical change. We therefore report parameter differences on three levels. The
+*Parameter-effect conventions.* Reporting needs an explicit scale choice: posterior standard deviations can become very small under informative likelihoods, and posterior-sd multiples then grow mechanically as posteriors shrink, independent of any physical change. We therefore report parameter differences on three levels. The
 primary measure expresses each effect as a fraction of the prior width
 (Δ = 0.022 − 0.009 = 0.013), which is fixed by design and identical across parameters
 and error structures. The secondary measure is the absolute difference in units of
-the roughness coefficient. Posterior-sd multiples are retained only as a diagnostic and never used as primary evidence. Under these conventions, the cross-structure dispersion of posterior means is computed for each of the 33 event–parameter units as the range of the three posterior means across E0/E1/E2 divided by Δ; the same statistic is also evaluated on the pooled posteriors of the leave-one-event-out holdout design (§3.5). The two summaries describe different posterior families (11 event-specific posteriors per structure versus one pooled inversion per structure) and are both retained because the holdout design underpins the prediction analysis (values in §4.2); because the compared designs differ in coverage, the metric orders tested sources within this study rather than providing a general decomposition.
+the roughness coefficient. Posterior-sd multiples are retained only as a diagnostic and never used as primary evidence. Under these conventions, the cross-structure dispersion of posterior means is computed for each of the 33 event–parameter units as the range of the three posterior means across E0/E1/E2 divided by Δ; the same statistic is also evaluated on the pooled posteriors of the leave-one-event-out holdout design (§3.5). The two summaries describe different posterior families (11 event-specific posteriors per structure versus one pooled inversion per structure) and are both retained because the holdout design underpins the prediction analysis (values in §4.2); since the compared designs differ in coverage, the metric orders tested sources within this study rather than providing a general decomposition.
 
 Predictive skill is reported as the paired
 CRPS change, CRPS_post − CRPS_prior, per event and error structure; *positive values
@@ -354,13 +354,14 @@ rephrased as demonstrated absence.
 
 The drift statistic used by the classification rule
 (§3.7) is the cross-structure range of posterior means divided by the largest of the
-three posterior standard deviations, with drift declared when this ratio reaches one.
-The drift statistic is a registered decision variable for the taxonomy (§3.7), not a physical effect size; results labeled by it are always accompanied by the prior-width fractions above.
+three posterior standard deviations, with drift declared when this ratio reaches one;
+it is a registered decision variable for the taxonomy, not a physical effect size, and
+results labeled by it are always accompanied by the prior-width fractions above.
 
 ### 3.7 The C1–C4 classification rule
 
 The four-way taxonomy (C1–C4) aggregates the three evidence axes of this section into
-a single label per analysis unit. It aggregates the three evidence axes into a single label per analysis unit; the underlying measures are always reported alongside, so the labels standardize how units are counted and compared without replacing the continuous evidence. The
+a single label per analysis unit; the underlying measures are always reported alongside, so the labels standardize how units are counted and compared without replacing the continuous evidence. The
 analysis unit is one parameter *j* in one event *e*, judged jointly across the three
 error structures (33 units). Three registered inputs feed the rule: the grading
 outcome per structure (§3.1 thresholds), the cross-structure drift statistic (§3.6,
