@@ -1,0 +1,8 @@
+{
+ "median_drift_frac_prior_width_true": 39.0,
+ "n_grading_changes_orig_to_true_fresh": 7,
+ "n_cells_all_pass_true_fresh": 33,
+ "median_drift_frac_prior_width_common": 64.2,
+ "n_grading_changes_orig_to_common_fresh": 6,
+ "n_cells_all_pass_common_fresh": 32
+}
