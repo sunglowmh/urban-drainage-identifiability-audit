@@ -330,3 +330,14 @@
 - **不变性**：回归探针 38/38 PASS（含 6 项 S-C 数字锚、章节编号连续性、§x.y 与 S*.* 交叉引用、图表文件、Table 5 datum 行 39.0%、无 PENDING 残留）；摘要/贡献/§5 局限段/结论 1 的机制表述同步为共模口径；图 4 表 5；关键词 8。展示公式 (1)(2)(3)→**(1)–(4)**（新增 Eq. 4），build_docx.py eq_numbers 3→4。
 - **docx 重建**：manuscript_HP.docx（4 展示公式、4 图、全检查 PASS）+ Supporting_Information_HP.docx；影响 99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_sc）、build_docx.py。
 - **发布**：GitHub Contents API 同步（git push 持续 502）；SHA256SUMS.txt 重生成；Zenodo v1.7.7 维持暂缓，待用户宣布本轮（含 Top-10 语法清扫）完成后统一发布。
+
+## I38 — Top-10 语法清扫 + 机械一致性清扫（2026-12-02，编辑审查第⑤项执行）
+
+- **依据**：第二轮编辑审查报告 00_HP_editorial_review_2026-12-02.md §⑤（10 项逐字核验语法修改 + 配套机械清扫 + 1 项已裁决席位误报）。行号按 S-C 轮前定位，本轮按逐字文本重新定位执行（S-C2~C7 插入 §3.8/§4.4 段与 §4.5/4.6 拆分后行号整体漂移）。
+- **10 项语法修改**：①L86 neither→none（先行词 studies 复数）；②摘要 "a median 68.3%"→"a median **of** 68.3%"，并同步执行最高可见度的误导性并置修正——"(22% on the two highest-information events, against 9.2% for the anchor-event rainfall-perturbation contrast)"→"(22% …, against 78% for the remaining nine; the perturbation-control median was 9.2%)"（R3 与 DA-M1 双席确认；78% 已对 §4.2 原文核验一致：ev00/ev08 中位 22% vs 其余九事件 78%）；③§3.2 95 词三定义单句拆为三句（E0/E1/E2 各一句），含糊 "both follow" 改为 "E1 and E2 follow"；④§4.1 verdict 范畴错误（verdict 不能 "lie below coverage"）→"the verdict includes two MARGINAL cells (E1–n₂, E2–n₁), both of which lie below the nominal 0.95 coverage"；⑤悬垂分词 "Ranking…, the Kendall τ"→"We rank the three parameters by R_j within each event and compare structures: the Kendall τ…"；⑥"neither design"指称缺失→"neither the LOEO nor the LOCO design"；"five assessable clusters"→"five evaluable clusters"（与全文 "structurally non-evaluable/unevaluable" 用语一致）；⑦"an unexplained heterogeneity"→"unexplained heterogeneity"（不可数名词）；⑧"11 events are few resampling units"→"11 events **provide** few resampling units"；⑨"each bounded to the setting in which they were earned"→"in which **it** was earned"（each 分布量化词）；⑩"Raw telemetry are"→"Raw telemetry **data** are"（telemetry 不可数）。
+- **机械清扫**：behaviour→behavior 两处散文（主稿 §4.x "sampling behavior"、SI S10.8 "near-threshold behavior"）；**参考文献原题 "Beyond behavioural models"（Van de Broek & Six 2026）按 as-published 保留不改**；bootstrap 计量统一 "B = 10,000"（原 "10 000"×2 处、"10⁴"×1 处，主稿 §3.3/§4.4、SI S3）；"E1-n₂/E2-n₁"连字符→en-dash（§5.4）；Fig. 1–4 图注与 Table 5 题注补句末句号（Table 1–4 经核实本有句号）。
+- **§5.5 分段项不再适用**：审查时该段 >3,000 字符且锚句 "Three methodological extensions…"；经 I34/A5、I35/B6 与 S-C5 删减后现段 2,525 字符、锚句已不存在，按审查原条件（>3,000）不触发分段，记为 superseded。
+- **已裁决误报不执行**：R1 的 L661–662 "断句"（提取行截断伪影）。
+- **不变性**：语法探针 28/28 PASS（p5_g10_probe.py 新增）+ 结构探针 38/38 PASS（p5_sc_probe.py）；摘要 281 词（≤300）、关键词 8、图 4 表 5、展示公式 (1)–(4)、字体/行号/边框构建检查全 PASS。
+- **docx 重建**：manuscript_HP.docx + Supporting_Information_HP.docx；影响 99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_g10）。
+- **发布**：GitHub Contents API 同步；SHA256SUMS.txt 重生成；Zenodo v1.7.7 待用户宣布本轮完成后统一发布——至此第二轮编辑审查全部条目（2 CRITICAL + S-C1~C7 结构项 + Top-10 语法）已执行完毕。
