@@ -458,3 +458,12 @@
 - **docx**：主稿+SI 重建 PASS（8 检查全 True，4 公式/4 图）；cover letter docx 重建（12 paras，80% power 句验证 PASS）。
 - **探针**：双探针 66/66 PASS。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
+
+## I48 — Zenodo v1.7.7 发布（2026-12-02）
+
+- **发布完成：DOI 10.5281/zenodo.24734422 的下一版本 = DOI 10.5281/zenodo.24742720**（concept 10.5281/zenodo.24162001 不变），记录 https://zenodo.org/records/24742720，doi.org 解析 200，state=done。
+- **文件**：ems_archive_v1.7.7.zip（16,259,265 B；MD5 74e1c914bf31594aa2d61035e1da9a79，本地与 Zenodo 校验一致；560 条目 = v1.7.6 的 542 + 9 脚本（p5_b8*/p5_g10/p5_sc/p5_i37_sync）+ 9 输出文件（output/p2/gate10/ B8x 三臂判别族）；v1.7.6 旧文件已从新版删除）。
+- **增量内容（I36–I47）**：drift 定义统一（§3.7/S9 对齐冻结实现）；B8x 判别三臂（fresh-grid 重跑 + placebo/common-mode/sign-flip，机制归因闭合）；SI 扩展（S10.10 判别链、S10.4 MDE 推导、S10.6 逐结构 LOEO、S11 provenance）；全稿语言轮（语法清扫/防御写作移除/逐节润色，零数字改动）；§1 谱系回填 GLUE（Beven & Binley 1992，doi.org CSL-JSON 核验）；integrity log I36–I47。
+- **构建勘误**：ems_archive/.git/（GitHub 镜像仓库）在打包时排除；ems_archive/supplementary_notes.md 为过期副本（Dec 1 版），打包前已同步为当前 SI（42,295 → 56,949 B，S10.10/S11 在位校验通过）。
+- **元数据**：version=1.7.7、publication_date=2026-12-02、changelog 前置（六点摘要）；标题/作者/license/related_identifiers 继承 v1.7.6。
+- **GitHub 同步**：integrity_log.md + SHA256SUMS.txt（本条目）。
