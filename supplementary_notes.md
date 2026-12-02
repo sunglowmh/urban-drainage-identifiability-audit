@@ -789,6 +789,12 @@ clusters excluded, 0.628 (500 resamples). ev08 cross-structure drift: per-parame
 maxima of 0.7–2.3 posterior sd (1.1–18.6% of the prior width), all means interior to
 the prior.
 
+**Predictive variance decomposition provenance (companion to §4.4).** The
+decomposition of the registered S = 500 LOEO posterior predictive sets and the
+W-localization quantification above are produced by `p4_c2a_crps_decomp.py` and
+`p3_ra7_w_floor.py`; outputs `crps_decomposition_summary.json` and
+`w_floor_summary.json` under `output/p2/gate10/` in the archived repository.
+
 **Construction-sensitivity checks (companion to §4.3).** Replacing the profile likelihood with full-grid marginalization over s² and τ (log-uniform weights; τ grid extended downwards to 0.005) changed no grading label across the 33 units, and boundary hits on the τ grid were absent (median mass 0.0%). Re-evaluating the six flipped units on a global 41³ grid without box shrinkage likewise changed no label (posterior mass outside the shrunken box ≤ 4.1%; posterior-mean shift ≤ 0.9% of the prior width). Varying the acceptance cut from R_j ≥ 0.5 to 0.45 or 0.55 leaves the flip count at 6 and 7 respectively, with all six registered flips present in both bands. A data-coverage check excludes the reduced-coverage event ev05 (17 of 30 stations) entirely: 5 of the remaining 30 units flip (the only lost flip being ev05–n₂'s own), and the median cross-structure drift is 66.2% of the prior width (90th percentile 96.3% vs 96.8% over all 33 units), so the sensitivity result is not driven by the least-covered event.
 
 ---
