@@ -303,3 +303,13 @@
 - **不变性**：摘要 267 词（≤300）、关键词 8、图 4 表 5、展示公式 (1)(2)(3)、脚注 0、Running title 35 字符、S1–S11 主文引用对齐；SI 参考列表 9→10 条（新增 ter Braak & Vrugt 2008，doi.org/Crossref CSL-JSON 核验：Stat Comput 18:435-446, DOI 10.1007/s11222-008-9104-9）；回归探针 6+16 项 PASS。
 - **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md、manuscript_HP.docx、Supporting_Information_HP.docx（重建）；新脚本 p5_b1_mcmc_check.py、p5_b7_twin_altseed.py；输出 output/p2/mcmc_check/、output/p2/twin_altseed/（归档副本至 gate10/）；preregistration/SHA256SUMS.txt（新建，发布前重生成）。
 - **发布**：GitHub 同步（Contents API commits 0d3b604…b657ca0；git push 持续 502）+ **Zenodo v1.7.6 已发布（2026-12-01）：DOI 10.5281/zenodo.24734422**（concept 10.5281/zenodo.24162001），文件 ems_archive_v1.7.6.zip（16,207,536 B，MD5 bf9e0a31595babb03fed7dab9245eefa 与本地一致，542 条目 = v1.7.5 的 533 + 2 脚本 + 6 结果文件 + SHA256SUMS.txt；v1.7.5 旧文件已从新版删除），元数据 version=1.7.6、publication_date=2026-12-01、changelog 前置。
+
+## I36 — 第二轮编辑审查后的 CRITICAL 修复（2026-12-02）
+
+- **触发**：第二轮五席编辑审查（EIC/R1/R2/R3/DA 并行，报告 `submission_package/00_HP_editorial_review_2026-12-02.md`）两项 CRITICAL，经存档代码裁决后修复。
+- **CRITICAL 1（drift 统计量三处定义冲突）**：§3.6（L355–357）定义分类用 drift 为"cross-structure 后验均值极差 ÷ 三结构中最大后验 sd，比值≥1 即 drift"；§3.7（L380）却写 "≥ 1 prior width"；S9（SI）写 "expressed in prior widths (§3.6)"。**裁决依据**：注册实现 `p2m_gate10.py` L123 `drift = (max(means)-min(means))/max(sds)`、L132 `drift >= 1.0` → drift-dominated，输出列名 `drift_sigma`；预注册文档无 drift 条目，冻结分析代码为准 → §3.6 正确，§3.7/S9 措辞错误。修复：§3.7 改为 "≥ 1 posterior standard deviation of the widest structure across the three structures (§3.6)"；S9 定义同步改为 sd 口径并加消歧句（"prior-width fractions … are the companion effect-size scale, not this decision variable"）。效应量轴（68.3%/9.2%/53.9%，prior-width 口径）全部未动，Table S3 "drift ≥ 1"（无单位）不变。
+- **CRITICAL 2（Box 1 offset 数字引错量）**：Box 1(iii) 原文 "additive offsets of 0.4–0.7 cm … erased all grading flips"——0.4–0.7 cm 与 §4.5 的 per-event 中位 0.008–0.044 m（0.8–4.4 cm）及最大绝对值 0.28–0.42 m 均不符，系把 S10.3 流量依赖对比度（0.28–0.76 cm）误植。EIC+R1+DA 三席交叉命中。修复：Box 1 改为 "per-event median offsets of 0.8–4.4 cm (largest per-event absolute offsets 28–42 cm) survived the 1-m QC screen yet erased all grading flips here (§4.5)"，与 §4.5 锚定数字一致。
+- **回归探针**：18 项全 PASS（C1×7 含旧措辞清除与效应量轴不动、C2×3、既有合规 abstract≤300/关键词 8/无脚注/Running title/B 组/S10.8/SI 参考 10 条/S1–S11 引用各 1）。1 项 FAIL 为探针字符串跨行换行误报，空白归一化复验 PASS。
+- **docx 重建**：manuscript_HP.docx + Supporting_Information_HP.docx，构建检查全 PASS（行号、eq #S(1)、字体、表格边框、页眉规则）。
+- **影响范围**：99_full_draft_serra.md、00_supplementary_notes.md（备份 .bak_c12）、两个 docx。
+- **发布**：GitHub 同步（Contents API）；Zenodo v1.7.7 **暂缓**——CRITICAL 修复轮仍在进行（S-C2~C7 结构项与 Top-10 语法清扫待做），待用户宣布本轮完成后统一发布，避免版本碎片。
