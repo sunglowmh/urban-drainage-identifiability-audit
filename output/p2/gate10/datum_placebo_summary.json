@@ -1,0 +1,75 @@
+{
+ "purpose": "B8: magnitude-matched placebo for the datum-offset correction arm - offsets shuffled across stations within each event (marginal magnitude distribution preserved exactly, station pairing broken); 10 draws, seeds 20261202 + ev_idx*100 + k; inference-layer recomputation on the archived final grids, zero new simulations; s2 re-anchored by the same rule, phi and QC unchanged (isomorphic to p3_ra8_datum_arm.py). Summary recomputed post hoc from the archived per-case CSV after an np.float64 string-parsing fault in the original summary step (all 330 placebo inversions completed and archived before the fault).",
+ "n_draws": 10,
+ "registered_flip_cells_under_placebo": [
+  {
+   "cell": "ev01-n1",
+   "E0_Rj_orig": -0.518,
+   "E0_Rj_placebo_median": 0.979,
+   "E0_placebo_pass_frac": 0.9
+  },
+  {
+   "cell": "ev02-n1",
+   "E0_Rj_orig": -0.346,
+   "E0_Rj_placebo_median": 0.938,
+   "E0_placebo_pass_frac": 0.9
+  },
+  {
+   "cell": "ev03-n1",
+   "E0_Rj_orig": -0.129,
+   "E0_Rj_placebo_median": 0.844,
+   "E0_placebo_pass_frac": 0.9
+  },
+  {
+   "cell": "ev04-n1",
+   "E0_Rj_orig": 0.165,
+   "E0_Rj_placebo_median": 0.978,
+   "E0_placebo_pass_frac": 1.0
+  },
+  {
+   "cell": "ev05-n2",
+   "E0_Rj_orig": 0.441,
+   "E0_Rj_placebo_median": 0.647,
+   "E0_placebo_pass_frac": 0.8
+  },
+  {
+   "cell": "ev06-n1",
+   "E0_Rj_orig": -0.253,
+   "E0_Rj_placebo_median": 0.692,
+   "E0_placebo_pass_frac": 0.6
+  }
+ ],
+ "per_structure_Rj": {
+  "E0": {
+   "median_Rj_orig": 0.87,
+   "median_Rj_placebo": 0.979,
+   "frac_up": 0.94,
+   "frac_down": 0.06
+  },
+  "E1": {
+   "median_Rj_orig": 0.922,
+   "median_Rj_placebo": 0.981,
+   "frac_up": 0.73,
+   "frac_down": 0.27
+  },
+  "E2": {
+   "median_Rj_orig": 0.97,
+   "median_Rj_placebo": 0.978,
+   "frac_up": 0.36,
+   "frac_down": 0.61
+  }
+ },
+ "grading_label_changes_orig_to_placebo_per_draw": [
+  5,
+  5,
+  6,
+  7,
+  7,
+  6,
+  7,
+  7,
+  5,
+  7
+ ],
+ "flip_cells_pass_frac_placebo": 0.85
+}
