@@ -426,3 +426,13 @@
 - **词数**：§5 字母词 3,242 → 3,231（净 −11）；全稿 section-sum 16,367 → 16,357。凝练幅度小的原因：§5 为 I39b 重点清扫区（−33 词），剩余文本均为承重论证；本轮以可读性结构（长段拆分、回声消除、三重陈述去重）为主。
 - **探针**：双探针 66/66 PASS；docx 重建 PASS。
 - **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
+
+## I45 — §6 审计与润色（paper-polish 规范轮，2026-12-02）
+
+- **审计结论**：§6 骨架完整且直接回应用户四项要求——P1 复述 RQ1/RQ2 并给出审计定位句（"marginal, detectable" benefit）；结论 4 承载贡献（re-testable procedure + "the combination the Introduction found missing" + Box 1 零成本诊断亮点）；末段承载局限（one model family/3 参数/30 站/11 事件）与行动建议（"travel with their error-model conditions attached"）；未来方向在结论 4 末。亮点已在位，不算笼统。
+- **一致性核查**：一个疑点被证据推翻——结论 1 "concentrated in the upstream-zone parameter, with none under the downstream zone" 经 §4.2 翻转清单核实为准确（6 翻转 = 5×n₁ + 1×n₂(ev05)，0×n₃；"concentrated" 恰当描述多数集中）。
+- **重复度分析**：结论 1 与摘要共享的数字（68.3%、6 of 33）为结论锚点、属合理保留；真正的重复对象是**结果部分**——三臂判别句逐字复述 §4.5 的结果级计数。
+- **修改两处（保义）**：①结论 1 三臂判别句去结果化——删 "— 32 of 33 passes under common-mode removal alone, and 14 of 33 failures with the offset-explicit structure E2 unchanged under sign reversal —" 两个结果级计数，三臂名（placebo/common-mode/sign-flip，探针 #16 要求结论携带的三元组关键词）与归因结论保留，计数由 §4.5/S10.10 一次性承载（探针 #8 的全文级数字检查不受影响）；两句合并为一句。②结论 4 末句 "would change" → "would change it"（缺宾语的语法修正）+ 补 "(§5.5)" 指针使未来方向出口显性化。
+- **词数**：§6 字母词 741 → 719（净 −22）；全稿 section-sum 16,357 → 16,336。
+- **探针**：双探针 66/66 PASS；docx 重建 PASS（主稿 4 公式/4 图，SI 全检查通过）。
+- **发布**：SHA256SUMS.txt 重生成；GitHub 同步；Zenodo v1.7.7 维持暂缓。
