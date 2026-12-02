@@ -1,0 +1,49 @@
+{
+ "purpose": "B7 (R1 reproducibility): full alternative-seed replication of the registered twin grading pipeline with innovation seeds {10, 11} (outside the registered set {0..9}); zero new SWMM runs",
+ "seeds": [
+  10,
+  11
+ ],
+ "n_cases": 34,
+ "n_inversions": 102,
+ "injection": {
+  "sigma_i_median": 0.05,
+  "phi_gen": 0.67,
+  "tau_b": 0.1
+ },
+ "coverage_diag_altseed": {
+  "E0_n1": 1.0,
+  "E0_n2": 1.0,
+  "E0_n3": 0.9,
+  "E1_n1": 0.8,
+  "E1_n2": 0.8,
+  "E1_n3": 0.9,
+  "E2_n1": 0.7857,
+  "E2_n2": 0.7143,
+  "E2_n3": 1.0
+ },
+ "ident_rate_diag_altseed": {
+  "E0_n1": 1.0,
+  "E0_n2": 1.0,
+  "E0_n3": 1.0,
+  "E1_n1": 0.9,
+  "E1_n2": 0.9,
+  "E1_n3": 1.0,
+  "E2_n1": 0.5714,
+  "E2_n2": 1.0,
+  "E2_n3": 1.0
+ },
+ "ident_rate_diag_registered_seeds0_9": {
+  "E0_n1": 0.95,
+  "E0_n2": 1.0,
+  "E0_n3": 1.0,
+  "E1_n1": 0.95,
+  "E1_n2": 0.9,
+  "E1_n3": 1.0,
+  "E2_n1": 0.9286,
+  "E2_n2": 0.9643,
+  "E2_n3": 1.0
+ },
+ "max_abs_ident_rate_diff": 0.3572,
+ "note": "Pipeline/design/frozen A25 thresholds identical to the registered twin (p2a_twin_posterior.py); only the innovation-draw seeds differ. RNG streams: default_rng(case_id*1000 + 700 + seed) - disjoint from the registered case_id*100 + seed streams. Summary recomputed post hoc from the archived per-case CSV after a string-parsing fault in the original summary step (all 102 inversions completed and archived before the fault)."
+}
